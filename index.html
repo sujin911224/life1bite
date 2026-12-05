@@ -59,6 +59,8 @@
             <a href="/tools/hourly-monthly/">시급 ↔ 월급 환산</a>
             <a href="/tools/severance-pay/">퇴직금 계산기</a>
             <a href="/tools/annual-leave/">연차 계산기</a>
+            <b class="sub-b">생활 정보</b>
+            <a href="/tools/age-zodiac/">만 나이·띠 계산기</a>
           </div>
           <div><b>생활요금</b>
             <a href="/tools/electricity-bill/">전기요금 계산기</a>
@@ -71,12 +73,9 @@
           </div>
         </div>
       </li>
-      <li><a href="/tools/#pay">급여·근로</a></li>
-      <li><a href="/tools/#bill">생활요금</a></li>
-      <li><a href="/tools/#money">대출·저축</a></li>
       <li><a href="/links/">영상 속 살림템</a></li>
       <li><a href="/about/">생활한입 소개</a></li>
-      <li><a href="/contact/">1:1 문의</a></li>
+      <li><a href="/contact/">제안하기</a></li>
     </ul>
   </div>
 </nav>
@@ -209,6 +208,10 @@
         <li><a href="/tools/severance-pay/"><b>퇴직금 계산기</b><span>입사일·퇴직일·3개월 급여로</span></a></li>
         <li><a href="/tools/annual-leave/"><b>연차 계산기</b><span>입사일로 올해 연차 개수</span></a></li>
       </ul>
+      <h2 class="sub-h">생활 정보 계산기</h2>
+      <ul>
+        <li><a href="/tools/age-zodiac/"><b>만 나이·띠 계산기</b><span>생년월일로 만 나이와 무슨 띠인지</span></a></li>
+      </ul>
     </div>
     <div class="col">
       <h2>생활요금 계산기</h2>
@@ -225,6 +228,7 @@
       <div class="notice">
         <h3>기준 업데이트</h3>
         <ul>
+          <li><time datetime="2026-12-05">12.05</time> 만 나이·띠 계산기 추가, 4대보험 두루누리·나이 조건 반영</li>
           <li><time datetime="2026-12-05">12.05</time> 연차·가전 전기요금·대출·예금·적금 계산기 추가</li>
           <li><time datetime="2026-12-05">12.05</time> 2027년 최저임금 10,700원 반영</li>
           <li><time datetime="2026-12-05">12.05</time> 2027년 국민연금·장기요양 요율 반영</li>
@@ -327,7 +331,7 @@ fetch("/products.json", { cache: "no-store" }).then((r) => r.json()).then((d) =>
   <div class="in">
     <nav aria-label="사이트 안내">
       <a href="/about/">생활한입 소개</a>
-      <a href="/contact/">1:1 문의</a>
+      <a href="/contact/">제안하기</a>
       <a href="/privacy"><b>개인정보처리방침</b></a>
       <a href="/terms">이용약관</a>
       <a href="/tools/">전체 계산기</a>

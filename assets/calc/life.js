@@ -42,6 +42,12 @@ export const RATES = {
   interestTax: { income: 0.14, localOfIncome: 0.10 },
   // 연차 유급휴가 — 근로기준법 제60조 ①15일 ②1년 미만 1개월 개근 시 1일 ④3년 이상 매 2년 1일 가산, 한도 25일
   annualLeave: { base: 15, max: 25, firstYearMax: 11 },
+  // 두루누리 사회보험료 지원 2026 — 근로복지공단 두루누리 누리집 '2026년 달라지는 두루누리' (2026-12-05 확인)
+  // 10명 미만 사업장, 월평균보수 270만 원 미만, 직전 1년 고용보험·국민연금 취득 이력 없는 신규가입자.
+  // 근로자 부담 고용보험·국민연금의 80%, 230만~270만 원 미만은 230만 원 기준(근로자 월 최대 고용 16,560 / 연금 87,400).
+  durunuri: { 2026: { payUnder: 2700000, capBase: 2300000, ratio: 0.8 } },
+  // 가입 제외 나이 — 국민연금법 제8조①(18세 이상 60세 미만 당연가입), 고용보험법 제10조②(65세 이후 새로 고용 시 실업급여 제외)
+  insuranceAge: { pensionUntil: 60, employmentFrom: 65 },
 };
 
 // 소수 계산 오차(예: 307.3*600 = 184379.99999…)로 1원이 덜 나오지 않게 0.001 단위로 먼저 반올림한 뒤 버린다.
@@ -50,16 +56,35 @@ const floor10 = (n) => Math.floor(clean(n) / 10) * 10;
 const won = (n) => Math.floor(clean(n));
 
 /** 4대보험 근로자 부담. pay: 월 급여(비과세 제외, 원) */
-export function fourInsurance(pay, year = 2026) {
+// opt: { noPension: 국민연금 미가입(60세 이상 등), noEmployment: 고용보험 실업급여 제외(65세 이후 고용 등),
+//        durunuri: 두루누리 신규가입 지원 대상 } — 지원액은 보험료에서 뺀 값으로 보여준다.
+export function fourInsurance(pay, year = 2026, opt = {}) {
   const r = RATES.insurance[year];
   const p = Math.max(0, Number(pay) || 0);
   const base = Math.min(Math.max(Math.floor(p / 1000) * 1000, r.pensionMin), r.pensionMax);
-  const pension = p > 0 ? floor10(base * r.pension / 2) : 0;
+  const fullPension = p > 0 ? floor10(base * r.pension / 2) : 0;
+  const fullEmployment = floor10(p * r.employment);
+  const pension0 = opt.noPension ? 0 : fullPension;
+  const employment0 = opt.noEmployment ? 0 : fullEmployment;
   const health = floor10(p * r.health / 2);
   const ltc = floor10(health * (r.ltc / r.health));
-  const employment = floor10(p * r.employment);
+  // 두루누리: 해당 연도 기준이 있고 월 보수가 기준 미만일 때만
+  const d = RATES.durunuri[year];
+  let durunuri = "off", supPension = 0, supEmployment = 0;
+  if (opt.durunuri) {
+    if (!d) durunuri = "noRule";
+    else if (p <= 0 || p >= d.payUnder) durunuri = "over";
+    else {
+      durunuri = "on";
+      const capBase = Math.min(base, d.capBase), capPay = Math.min(p, d.capBase);
+      supPension = pension0 ? Math.min(pension0, floor10(capBase * r.pension / 2 * d.ratio)) : 0;
+      supEmployment = employment0 ? Math.min(employment0, floor10(capPay * r.employment * d.ratio)) : 0;
+    }
+  }
+  const pension = pension0 - supPension, employment = employment0 - supEmployment;
   const total = pension + health + ltc + employment;
-  return { pension, health, ltc, employment, total, pensionBase: p > 0 ? base : 0, net: p - total };
+  return { pension, health, ltc, employment, total, pensionBase: p > 0 && !opt.noPension ? base : 0, net: p - total,
+           durunuri, support: supPension + supEmployment, supPension, supEmployment };
 }
 
 /** 주휴수당. wage: 시급, hours: 1주 소정근로시간 */
@@ -222,3 +247,36 @@ export function annualLeave(start, asOf) {
 }
 
 export const fmt = (n) =>Math.round(Number(n) || 0).toLocaleString("ko-KR");
+
+// ── 나이·띠 (민법 제158조: 출생일을 산입해 만 나이로 계산, 2026-12-05 law.go.kr 확인) ──
+const GAN = ["갑", "을", "병", "정", "무", "기", "경", "신", "임", "계"];
+const JI = ["자", "축", "인", "묘", "진", "사", "오", "미", "신", "유", "술", "해"];
+const TTI = ["쥐", "소", "호랑이", "토끼", "용", "뱀", "말", "양", "원숭이", "닭", "개", "돼지"];
+/** 출생 연도의 띠(양력 연도 기준). 설날·입춘 전 출생은 앞 해 띠로 보기도 한다. */
+export function zodiac(year) {
+  const y = Number(year);
+  const g = ((y - 4) % 10 + 10) % 10, j = ((y - 4) % 12 + 12) % 12;
+  return { animal: TTI[j], ganji: GAN[g] + JI[j] };
+}
+// 그 해의 생일. 2월 29일생은 평년엔 3월 1일로 본다.
+function birthdayIn(y, m, d) {
+  if (m === 1 && d === 29 && !(y % 4 === 0 && (y % 100 !== 0 || y % 400 === 0))) return new Date(Date.UTC(y, 2, 1));
+  return new Date(Date.UTC(y, m, d));
+}
+/** 만 나이·연 나이·세는 나이·띠·다음 생일 */
+export function ageInfo(birth, asOf) {
+  const b = parseDate(birth), e = parseDate(asOf);
+  if (!b || !e || e < b) return { ok: false, reason: "날짜를 확인해 주세요." };
+  const by = b.getUTCFullYear(), bm = b.getUTCMonth(), bd = b.getUTCDate(), ey = e.getUTCFullYear();
+  const thisBday = birthdayIn(ey, bm, bd);
+  const age = ey - by - (e < thisBday ? 1 : 0);
+  let months = (ey - by) * 12 + (e.getUTCMonth() - bm) - (e.getUTCDate() < bd ? 1 : 0);
+  const next = e <= thisBday ? thisBday : birthdayIn(ey + 1, bm, bd);
+  const z = zodiac(by);
+  return { ok: true, age, months: Math.max(0, months), yearAge: ey - by, koreanAge: ey - by + 1,
+           animal: z.animal, ganji: z.ganji, earlyYear: bm <= 1,
+           prevAnimal: zodiac(by - 1).animal,
+           isBirthday: dayDiff(e, thisBday) === 0, daysToBirthday: dayDiff(e, next),
+           nextBirthday: next.toISOString().slice(0, 10), nextAge: next.getUTCFullYear() - by,
+           livedDays: dayDiff(b, e) + 1 };
+}
