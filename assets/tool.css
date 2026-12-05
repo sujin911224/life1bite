@@ -155,3 +155,4 @@ details p { margin: 8px 0 0; color: #3d434b; }
   .logo b { font-size: 21px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
+.tbl tr.on td { background: var(--yellow-soft); font-weight: 700; }

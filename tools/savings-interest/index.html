@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>적금 이자 계산기 — 매달 넣으면 만기에 세후 얼마? | 생활한입</title>
+<meta name="description" content="매달 넣을 돈, 연 이율, 기간을 넣으면 정기적금 만기 이자와 15.4% 세금을 뺀 수령액을 계산해요. 적금 이자가 생각보다 적은 이유도 알려드려요.">
+<link rel="canonical" href="https://life1bite.com/tools/savings-interest/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="적금 이자 계산기 — 매달 넣으면 만기에 세후 얼마? | 생활한입">
+<meta property="og:description" content="매달 넣을 돈, 연 이율, 기간을 넣으면 정기적금 만기 이자와 15.4% 세금을 뺀 수령액을 계산해요. 적금 이자가 생각보다 적은 이유도 알려드려요.">
+<meta property="og:url" content="https://life1bite.com/tools/savings-interest/">
+<meta property="og:image" content="https://life1bite.com/profile.jpg">
+<meta property="og:site_name" content="생활한입">
+<link rel="icon" href="/profile.jpg">
+<meta name="naver-site-verification" content="07d381d886720605725afe28e4bd2355602c3932">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" integrity="sha384-GIdEBaqGN9mNkDkMkzMHW8EKUqtpPIe/sLj1X7DIrnc9uPtLROJgmuDlh+3rBw0j" crossorigin="anonymous">
+<link rel="stylesheet" href="/assets/tool.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "적금 이자 계산기", "url": "https://life1bite.com/tools/savings-interest/", "applicationCategory": "FinanceApplication", "operatingSystem": "All", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "inLanguage": "ko"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://life1bite.com/"}, {"@type": "ListItem", "position": 2, "name": "생활 계산기", "item": "https://life1bite.com/tools/"}, {"@type": "ListItem", "position": 3, "name": "적금 이자 계산기", "item": "https://life1bite.com/tools/savings-interest/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "연 4% 적금인데 이자가 왜 4%가 안 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "적금은 매달 넣은 돈이 남은 기간만큼만 이자를 받아요. 첫 달 돈은 12개월, 마지막 달 돈은 1개월만 이자가 붙어서, 1년 적금의 실제 이자는 넣은 돈 전체의 약 절반 기간만큼이에요."}}, {"@type": "Question", "name": "세금은 얼마인가요?", "acceptedAnswer": {"@type": "Answer", "text": "일반과세는 이자의 15.4%(소득세 14% + 지방소득세 1.4%)예요. 비과세 대상이면 세금이 없어요."}}, {"@type": "Question", "name": "매달 넣는 날이 다르면요?", "acceptedAnswer": {"@type": "Answer", "text": "이 계산기는 매달 같은 날 넣는다고 가정해요. 늦게 넣거나 빠뜨리면 이자가 줄어들 수 있어요."}}, {"@type": "Question", "name": "예금과 적금 중 뭐가 더 이자가 많나요?", "acceptedAnswer": {"@type": "Answer", "text": "같은 이율이라면 처음에 한꺼번에 맡기는 예금의 이자가 더 많아요. 다만 목돈이 없을 때 모으는 데에는 적금이 맞아요. 상품 선택은 각 은행 상품설명서를 확인해 주세요."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+<div class="util">
+  <div class="in">
+    <span>생활에 필요한 내용을 한입에</span>
+    <nav aria-label="생활한입 채널">
+      <a href="https://www.youtube.com/channel/UCzvXV5MLp3lOP0j_37YCWeg" rel="noopener" target="_blank">유튜브</a>
+      <a href="https://www.instagram.com/life1bite/" rel="noopener" target="_blank">인스타그램</a>
+      <a href="https://www.tiktok.com/@life1bite" rel="noopener" target="_blank">틱톡</a>
+    </nav>
+  </div>
+</div>
+<header class="masthead">
+  <div class="in">
+    <a class="logo" href="/" aria-label="생활한입 홈">
+      <img src="/profile.jpg" alt="" width="44" height="44">
+      <span><b>생활한입</b><small>생활 계산기 · 살림 정보</small></span>
+    </a>
+    <p class="free-note">운영자가 필요해서 만든 <b>무료 사이트</b>입니다. 편히 이용하세요.</p>
+    <form class="find" action="/tools/" role="search">
+      <label for="find-q" class="sr">계산기 찾기</label>
+      <input id="find-q" name="q" type="search" placeholder="계산기 찾기 (예: 주휴수당)" autocomplete="off">
+      <button type="submit" aria-label="찾기"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+    </form>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="gnb">메뉴</button>
+  </div>
+</header>
+<nav class="gnb" id="gnb" aria-label="주 메뉴">
+  <div class="in">
+    <ul>
+      <li class="has-sub">
+        <a href="/tools/">전체 계산기</a>
+        <div class="sub">
+          <div><b>급여·근로</b>
+            <a href="/tools/four-insurance/">4대보험 계산기</a>
+            <a href="/tools/weekly-holiday-pay/">주휴수당 계산기</a>
+            <a href="/tools/hourly-monthly/">시급 ↔ 월급 환산</a>
+            <a href="/tools/severance-pay/">퇴직금 계산기</a>
+            <a href="/tools/annual-leave/">연차 계산기</a>
+          </div>
+          <div><b>생활요금</b>
+            <a href="/tools/electricity-bill/">전기요금 계산기</a>
+            <a href="/tools/appliance-electricity/">가전 전기요금 계산기</a>
+          </div>
+          <div><b>대출·저축</b>
+            <a href="/tools/loan-interest/">대출 이자 계산기</a>
+            <a href="/tools/deposit-interest/">예금 이자 계산기</a>
+            <a href="/tools/savings-interest/">적금 이자 계산기</a>
+          </div>
+        </div>
+      </li>
+      <li><a href="/tools/#pay">급여·근로</a></li>
+      <li><a href="/tools/#bill">생활요금</a></li>
+      <li><a href="/tools/#money">대출·저축</a></li>
+      <li><a href="/links/">영상 속 살림템</a></li>
+      <li><a href="/about/">생활한입 소개</a></li>
+      <li><a href="/contact/">1:1 문의</a></li>
+    </ul>
+  </div>
+</nav>
+<div class="page-head"><div class="in"><div class="crumb"><a href="/">홈</a> › <a href="/tools/">생활 계산기</a> › <a href="/tools/#money">대출·저축</a></div><h1>적금 이자 계산기</h1><p>매달 같은 돈을 넣는 정기적금, 만기에 세금 빼고 받는 돈을 계산해 드려요.</p></div></div>
+<main id="main" class="content">
+  <div class="card">
+    <div class="field">
+      <label for="m">매달 넣을 돈</label>
+      <input id="m" type="text" inputmode="numeric" value="500,000">
+      <div class="chips"><button type="button" data-m="100000">10만</button><button type="button" data-m="300000">30만</button><button type="button" data-m="500000">50만</button><button type="button" data-m="1000000">100만</button></div>
+    </div>
+    <div class="row">
+      <div class="field"><label for="rate">연 이율 (%)</label><input id="rate" type="text" inputmode="decimal" value="4.0"></div>
+      <div class="field"><label for="n">기간 (개월)</label><input id="n" type="text" inputmode="numeric" value="12"></div>
+    </div>
+    <div class="row">
+      <div class="field"><label for="way">이자 방식</label><select id="way"><option value="simple">단리</option><option value="compound">월복리</option></select></div>
+      <div class="field"><label for="tax">과세</label><select id="tax"><option value="normal">일반과세 15.4%</option><option value="free">비과세</option></select></div>
+    </div>
+  </div>
+
+  <div class="card result" aria-live="polite">
+    <div class="label">만기에 받는 돈 (세후)</div>
+    <div class="big" id="receive">-</div>
+    <table>
+      <tr><td>넣은 돈 합계</td><td id="r-p">-</td></tr>
+      <tr><td>세전 이자</td><td id="r-int">-</td></tr>
+      <tr><td>세금 (15.4%)</td><td id="r-tax">-</td></tr>
+      <tr><td>세후 이자</td><td id="r-net">-</td></tr>
+    </table>
+  </div>
+
+  <div class="ad-slot" data-slot="top"></div>
+
+  <h2>어떻게 계산했나요</h2>
+  <table class="tbl">
+    <tr><th>항목</th><th>계산</th></tr>
+    <tr><td>단리 이자</td><td>월 납입액 × 연 이율 ÷ 12 × n(n+1) ÷ 2 — n: 개월 수</td></tr>
+    <tr><td>월복리 이자</td><td>각 회차 납입액 × ((1 + 연 이율 ÷ 12)<sup>남은 개월</sup> − 1) 의 합</td></tr>
+    <tr><td>세금</td><td>이자 × 14% + 그 10% (각각 10원 미만 버림)</td></tr>
+  </table>
+  <p class="note">금융상품 추천이 아닌 계산 참고용이에요. 우대금리 조건과 중도해지 이율은 상품설명서를 확인해 주세요.</p>
+
+<script type="module">
+import { savingsInterest, fmt } from "/assets/calc/life.js";
+const $ = (id) => document.getElementById(id);
+const num = (s) => Number(String(s).replace(/[^\d.]/g, "")) || 0;
+function run() {
+  const r = savingsInterest(num($("m").value), num($("rate").value), num($("n").value), $("way").value === "compound", $("tax").value);
+  $("receive").textContent = fmt(r.receive) + "원";
+  $("r-p").textContent = fmt(r.principal) + "원"; $("r-int").textContent = fmt(r.interest) + "원";
+  $("r-tax").textContent = "−" + fmt(r.total) + "원"; $("r-net").textContent = fmt(r.net) + "원";
+}
+$("m").addEventListener("input", (e) => { const v = num(e.target.value); e.target.value = v ? fmt(v) : ""; run(); });
+["rate", "n"].forEach((id) => $(id).addEventListener("input", run));
+["way", "tax"].forEach((id) => $(id).addEventListener("change", run));
+document.querySelectorAll("[data-m]").forEach((b) => b.addEventListener("click", () => { $("m").value = fmt(Number(b.dataset.m)); run(); }));
+run();
+</script>
+  <div class="ad-slot" data-slot="mid"></div>
+  <h2>자주 묻는 질문</h2>
+  <details><summary>연 4% 적금인데 이자가 왜 4%가 안 되나요?</summary><p>적금은 매달 넣은 돈이 남은 기간만큼만 이자를 받아요. 첫 달 돈은 12개월, 마지막 달 돈은 1개월만 이자가 붙어서, 1년 적금의 실제 이자는 넣은 돈 전체의 약 절반 기간만큼이에요.</p></details>
+  <details><summary>세금은 얼마인가요?</summary><p>일반과세는 이자의 15.4%(소득세 14% + 지방소득세 1.4%)예요. 비과세 대상이면 세금이 없어요.</p></details>
+  <details><summary>매달 넣는 날이 다르면요?</summary><p>이 계산기는 매달 같은 날 넣는다고 가정해요. 늦게 넣거나 빠뜨리면 이자가 줄어들 수 있어요.</p></details>
+  <details><summary>예금과 적금 중 뭐가 더 이자가 많나요?</summary><p>같은 이율이라면 처음에 한꺼번에 맡기는 예금의 이자가 더 많아요. 다만 목돈이 없을 때 모으는 데에는 적금이 맞아요. 상품 선택은 각 은행 상품설명서를 확인해 주세요.</p></details>
+  <h2>기준과 출처</h2>
+  <ul class="sources">
+    <li><a href="https://www.law.go.kr/법령/소득세법/제129조" rel="noopener" target="_blank">국가법령정보센터 — 소득세법 제129조(원천징수세율), 2026-12-05 확인</a></li>
+    <li><a href="https://www.law.go.kr/법령/지방세법/제103조의13" rel="noopener" target="_blank">국가법령정보센터 — 지방세법 제103조의13(특별징수의무), 2026-12-05 확인</a></li>
+  </ul>
+  <p class="note">이 계산기는 참고용입니다. 실제 금액은 회사·기관의 계산 방식, 비과세 항목, 공제 조건에 따라 다를 수 있어요. 기준 숫자는 페이지에 적힌 날짜에 확인한 값입니다.</p>
+  <h2>같이 쓰면 좋은 계산기</h2>
+  <div class="related">
+    <a href="/tools/deposit-interest/">예금 이자 계산기</a>
+    <a href="/tools/loan-interest/">대출 이자 계산기</a>
+    <a href="/tools/hourly-monthly/">시급 ↔ 월급 환산 계산기</a>
+  </div>
+  <div class="ad-slot" data-slot="bottom"></div>
+</main>
+<footer class="site-foot">
+  <div class="in">
+    <nav aria-label="사이트 안내">
+      <a href="/about/">생활한입 소개</a>
+      <a href="/contact/">1:1 문의</a>
+      <a href="/privacy"><b>개인정보처리방침</b></a>
+      <a href="/terms">이용약관</a>
+      <a href="/tools/">전체 계산기</a>
+    </nav>
+    <p>생활한입은 4대보험·주휴수당·전기요금처럼 매달 확인하는 생활 숫자를 쉽게 계산하도록 돕는 무료 사이트입니다.
+      계산 결과는 참고용이며, 기준 숫자는 각 계산기 페이지에 출처와 확인 날짜를 적어 두었습니다.</p>
+    <p>영상 속 제품 링크는 쿠팡 파트너스 링크입니다. 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    <p class="copy">© 2026 생활한입 (life1bite.com)</p>
+  </div>
+</footer>
+<script>
+(function () {
+  var b = document.querySelector(".menu-btn"), n = document.getElementById("gnb");
+  if (b && n) b.addEventListener("click", function () {
+    var open = n.classList.toggle("open"); b.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+})();
+</script>
+</body>
+</html>

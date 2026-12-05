@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>가전 전기요금 계산기 — 전기장판·에어컨 한 달 얼마? | 생활한입</title>
+<meta name="description" content="가전의 소비전력(W)과 하루 사용 시간을 넣으면 한 달 사용량과 늘어나는 전기요금을 계산해요. 누진제라서 우리 집 사용량까지 반영해요.">
+<link rel="canonical" href="https://life1bite.com/tools/appliance-electricity/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="가전 전기요금 계산기 — 전기장판·에어컨 한 달 얼마? | 생활한입">
+<meta property="og:description" content="가전의 소비전력(W)과 하루 사용 시간을 넣으면 한 달 사용량과 늘어나는 전기요금을 계산해요. 누진제라서 우리 집 사용량까지 반영해요.">
+<meta property="og:url" content="https://life1bite.com/tools/appliance-electricity/">
+<meta property="og:image" content="https://life1bite.com/profile.jpg">
+<meta property="og:site_name" content="생활한입">
+<link rel="icon" href="/profile.jpg">
+<meta name="naver-site-verification" content="07d381d886720605725afe28e4bd2355602c3932">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" integrity="sha384-GIdEBaqGN9mNkDkMkzMHW8EKUqtpPIe/sLj1X7DIrnc9uPtLROJgmuDlh+3rBw0j" crossorigin="anonymous">
+<link rel="stylesheet" href="/assets/tool.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "가전 전기요금 계산기", "url": "https://life1bite.com/tools/appliance-electricity/", "applicationCategory": "FinanceApplication", "operatingSystem": "All", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "inLanguage": "ko"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://life1bite.com/"}, {"@type": "ListItem", "position": 2, "name": "생활 계산기", "item": "https://life1bite.com/tools/"}, {"@type": "ListItem", "position": 3, "name": "가전 전기요금 계산기", "item": "https://life1bite.com/tools/appliance-electricity/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "소비전력은 어디서 보나요?", "acceptedAnswer": {"@type": "Answer", "text": "제품 뒷면이나 바닥의 명판, 설명서에 'W(와트)'로 적혀 있어요. 에너지소비효율 라벨의 '월간 소비전력량(kWh)'을 알면 사용 시간을 조절해 맞춰 보세요."}}, {"@type": "Question", "name": "왜 우리 집 사용량을 넣나요?", "acceptedAnswer": {"@type": "Answer", "text": "주택용 전기는 누진제라서 같은 가전이라도 집 전체 사용량이 많을수록 kWh당 단가가 비싸져요. 그래서 '가전을 쓰기 전'과 '쓴 후' 청구액의 차이로 계산해요."}}, {"@type": "Question", "name": "실제 요금과 왜 다를 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "온도 조절 가전(에어컨·전기장판 등)은 켜 둔 내내 최대 전력을 쓰지 않아요. 표시된 소비전력은 최대치라 실제 요금은 이보다 적을 수 있어요."}}, {"@type": "Question", "name": "우리 집 사용량은 어디서 보나요?", "acceptedAnswer": {"@type": "Answer", "text": "전기요금 고지서나 한전ON 앱에서 지난달 사용량(kWh)을 볼 수 있어요."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+<div class="util">
+  <div class="in">
+    <span>생활에 필요한 내용을 한입에</span>
+    <nav aria-label="생활한입 채널">
+      <a href="https://www.youtube.com/channel/UCzvXV5MLp3lOP0j_37YCWeg" rel="noopener" target="_blank">유튜브</a>
+      <a href="https://www.instagram.com/life1bite/" rel="noopener" target="_blank">인스타그램</a>
+      <a href="https://www.tiktok.com/@life1bite" rel="noopener" target="_blank">틱톡</a>
+    </nav>
+  </div>
+</div>
+<header class="masthead">
+  <div class="in">
+    <a class="logo" href="/" aria-label="생활한입 홈">
+      <img src="/profile.jpg" alt="" width="44" height="44">
+      <span><b>생활한입</b><small>생활 계산기 · 살림 정보</small></span>
+    </a>
+    <p class="free-note">운영자가 필요해서 만든 <b>무료 사이트</b>입니다. 편히 이용하세요.</p>
+    <form class="find" action="/tools/" role="search">
+      <label for="find-q" class="sr">계산기 찾기</label>
+      <input id="find-q" name="q" type="search" placeholder="계산기 찾기 (예: 주휴수당)" autocomplete="off">
+      <button type="submit" aria-label="찾기"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+    </form>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="gnb">메뉴</button>
+  </div>
+</header>
+<nav class="gnb" id="gnb" aria-label="주 메뉴">
+  <div class="in">
+    <ul>
+      <li class="has-sub">
+        <a href="/tools/">전체 계산기</a>
+        <div class="sub">
+          <div><b>급여·근로</b>
+            <a href="/tools/four-insurance/">4대보험 계산기</a>
+            <a href="/tools/weekly-holiday-pay/">주휴수당 계산기</a>
+            <a href="/tools/hourly-monthly/">시급 ↔ 월급 환산</a>
+            <a href="/tools/severance-pay/">퇴직금 계산기</a>
+            <a href="/tools/annual-leave/">연차 계산기</a>
+          </div>
+          <div><b>생활요금</b>
+            <a href="/tools/electricity-bill/">전기요금 계산기</a>
+            <a href="/tools/appliance-electricity/">가전 전기요금 계산기</a>
+          </div>
+          <div><b>대출·저축</b>
+            <a href="/tools/loan-interest/">대출 이자 계산기</a>
+            <a href="/tools/deposit-interest/">예금 이자 계산기</a>
+            <a href="/tools/savings-interest/">적금 이자 계산기</a>
+          </div>
+        </div>
+      </li>
+      <li><a href="/tools/#pay">급여·근로</a></li>
+      <li><a href="/tools/#bill">생활요금</a></li>
+      <li><a href="/tools/#money">대출·저축</a></li>
+      <li><a href="/links/">영상 속 살림템</a></li>
+      <li><a href="/about/">생활한입 소개</a></li>
+      <li><a href="/contact/">1:1 문의</a></li>
+    </ul>
+  </div>
+</nav>
+<div class="page-head"><div class="in"><div class="crumb"><a href="/">홈</a> › <a href="/tools/">생활 계산기</a> › <a href="/tools/#bill">생활요금</a></div><h1>가전 전기요금 계산기</h1><p>이 가전을 한 달 쓰면 전기요금이 얼마나 늘어나는지, 누진 구간까지 반영해 계산해 드려요.</p></div></div>
+<main id="main" class="content">
+  <div class="card">
+    <div class="row">
+      <div class="field"><label for="w">소비전력 (W)</label><input id="w" type="text" inputmode="numeric" value="1,500"></div>
+      <div class="field"><label for="h">하루 사용 시간</label><input id="h" type="text" inputmode="decimal" value="4"></div>
+    </div>
+    <div class="row">
+      <div class="field"><label for="d">한 달 사용 일수</label><input id="d" type="text" inputmode="numeric" value="30"></div>
+      <div class="field"><label for="m">사용하는 달</label><select id="m"></select></div>
+    </div>
+    <div class="field">
+      <label for="base">이 가전 없이 우리 집 한 달 사용량 (kWh)</label>
+      <input id="base" type="text" inputmode="numeric" value="250">
+      <div class="chips"><button type="button" data-base="200">200</button><button type="button" data-base="250">250</button><button type="button" data-base="300">300</button><button type="button" data-base="400">400</button></div>
+    </div>
+  </div>
+
+  <div class="card result" aria-live="polite">
+    <div class="label">한 달 동안 늘어나는 전기요금</div>
+    <div class="big" id="extra">-</div>
+    <table>
+      <tr><td>이 가전 한 달 사용량</td><td id="r-kwh">-</td></tr>
+      <tr><td>가전 쓰기 전 청구액</td><td id="r-before">-</td></tr>
+      <tr><td>가전 쓴 후 청구액</td><td id="r-after">-</td></tr>
+    </table>
+    <p class="warn" id="msg"></p>
+  </div>
+
+  <div class="ad-slot" data-slot="top"></div>
+
+  <h2>어떻게 계산했나요</h2>
+  <table class="tbl">
+    <tr><th>단계</th><th>계산</th></tr>
+    <tr><td>① 가전 사용량</td><td>소비전력(W) × 하루 시간 × 일수 ÷ 1,000 = kWh</td></tr>
+    <tr><td>② 쓰기 전 요금</td><td>우리 집 사용량으로 주택용 저압 요금 계산</td></tr>
+    <tr><td>③ 쓴 후 요금</td><td>우리 집 사용량 + ① 로 다시 계산</td></tr>
+    <tr><td>④ 늘어나는 요금</td><td>③ − ② (기본요금·부가세·전력기금 포함)</td></tr>
+  </table>
+  <p class="note">요금 계산 방식은 <a href="/tools/electricity-bill/">전기요금 계산기</a>와 같아요. 연료비조정요금은 분기마다 바뀔 수 있어요.</p>
+
+<script type="module">
+import { applianceCost, fmt } from "/assets/calc/life.js";
+const $ = (id) => document.getElementById(id);
+const num = (s) => Number(String(s).replace(/[^\d.]/g, "")) || 0;
+const now = new Date().getMonth() + 1;
+$("m").innerHTML = Array.from({ length: 12 }, (_, i) => '<option value="' + (i + 1) + '"' + (i + 1 === now ? " selected" : "") + ">" + (i + 1) + "월" + (i === 6 || i === 7 ? " (여름 구간)" : "") + "</option>").join("");
+function run() {
+  const r = applianceCost(num($("w").value), num($("h").value), num($("d").value), num($("base").value), Number($("m").value));
+  $("extra").textContent = "+" + fmt(r.extra) + "원";
+  $("r-kwh").textContent = r.addKwh.toLocaleString("ko-KR") + " kWh";
+  $("r-before").textContent = fmt(r.before) + "원 (" + r.tierBefore + "단계)";
+  $("r-after").textContent = fmt(r.after) + "원 (" + r.tierAfter + "단계)";
+  $("msg").textContent = r.tierAfter > r.tierBefore ? "이 가전 때문에 누진 " + r.tierAfter + "단계로 올라가요." : "";
+}
+["w", "d", "base"].forEach((id) => $(id).addEventListener("input", (e) => { const v = num(e.target.value); e.target.value = v ? fmt(v) : ""; run(); }));
+$("h").addEventListener("input", run);
+$("m").addEventListener("change", run);
+document.querySelectorAll("[data-base]").forEach((b) => b.addEventListener("click", () => { $("base").value = b.dataset.base; run(); }));
+run();
+</script>
+  <div class="ad-slot" data-slot="mid"></div>
+  <h2>자주 묻는 질문</h2>
+  <details><summary>소비전력은 어디서 보나요?</summary><p>제품 뒷면이나 바닥의 명판, 설명서에 &#x27;W(와트)&#x27;로 적혀 있어요. 에너지소비효율 라벨의 &#x27;월간 소비전력량(kWh)&#x27;을 알면 사용 시간을 조절해 맞춰 보세요.</p></details>
+  <details><summary>왜 우리 집 사용량을 넣나요?</summary><p>주택용 전기는 누진제라서 같은 가전이라도 집 전체 사용량이 많을수록 kWh당 단가가 비싸져요. 그래서 &#x27;가전을 쓰기 전&#x27;과 &#x27;쓴 후&#x27; 청구액의 차이로 계산해요.</p></details>
+  <details><summary>실제 요금과 왜 다를 수 있나요?</summary><p>온도 조절 가전(에어컨·전기장판 등)은 켜 둔 내내 최대 전력을 쓰지 않아요. 표시된 소비전력은 최대치라 실제 요금은 이보다 적을 수 있어요.</p></details>
+  <details><summary>우리 집 사용량은 어디서 보나요?</summary><p>전기요금 고지서나 한전ON 앱에서 지난달 사용량(kWh)을 볼 수 있어요.</p></details>
+  <h2>기준과 출처</h2>
+  <ul class="sources">
+    <li><a href="https://online.kepco.co.kr/" rel="noopener" target="_blank">한국전력공사 — 주택용 전력(저압) 전기요금표 (2023.11.9 시행), 2026-12-05 확인</a></li>
+  </ul>
+  <p class="note">이 계산기는 참고용입니다. 실제 금액은 회사·기관의 계산 방식, 비과세 항목, 공제 조건에 따라 다를 수 있어요. 기준 숫자는 페이지에 적힌 날짜에 확인한 값입니다.</p>
+  <h2>같이 쓰면 좋은 계산기</h2>
+  <div class="related">
+    <a href="/tools/electricity-bill/">전기요금 계산기 (주택용 누진제)</a>
+    <a href="/tools/four-insurance/">4대보험 계산기</a>
+    <a href="/tools/savings-interest/">적금 이자 계산기</a>
+  </div>
+  <div class="ad-slot" data-slot="bottom"></div>
+</main>
+<footer class="site-foot">
+  <div class="in">
+    <nav aria-label="사이트 안내">
+      <a href="/about/">생활한입 소개</a>
+      <a href="/contact/">1:1 문의</a>
+      <a href="/privacy"><b>개인정보처리방침</b></a>
+      <a href="/terms">이용약관</a>
+      <a href="/tools/">전체 계산기</a>
+    </nav>
+    <p>생활한입은 4대보험·주휴수당·전기요금처럼 매달 확인하는 생활 숫자를 쉽게 계산하도록 돕는 무료 사이트입니다.
+      계산 결과는 참고용이며, 기준 숫자는 각 계산기 페이지에 출처와 확인 날짜를 적어 두었습니다.</p>
+    <p>영상 속 제품 링크는 쿠팡 파트너스 링크입니다. 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    <p class="copy">© 2026 생활한입 (life1bite.com)</p>
+  </div>
+</footer>
+<script>
+(function () {
+  var b = document.querySelector(".menu-btn"), n = document.getElementById("gnb");
+  if (b && n) b.addEventListener("click", function () {
+    var open = n.classList.toggle("open"); b.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+})();
+</script>
+</body>
+</html>
