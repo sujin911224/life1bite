@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>영상 속 살림템 | 생활한입</title>
+<meta name="description" content="생활한입 유튜브·인스타·틱톡 영상에 나온 살림템을 번호로 찾아보세요.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://life1bite.com/links/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="영상 속 살림템 | 생활한입">
+<meta property="og:description" content="생활한입 유튜브·인스타·틱톡 영상에 나온 살림템을 번호로 찾아보세요.">
+<meta property="og:url" content="https://life1bite.com/links/">
+<meta property="og:image" content="https://life1bite.com/profile.jpg">
+<meta property="og:site_name" content="생활한입">
+<link rel="icon" href="/profile.jpg">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/tool.css">
+
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+<div class="util">
+  <div class="in">
+    <span>생활에 필요한 계산을 한입에</span>
+    <nav aria-label="생활한입 채널">
+      <a href="https://www.instagram.com/life1bite/" rel="noopener" target="_blank">인스타그램 @life1bite</a>
+    </nav>
+  </div>
+</div>
+<header class="masthead">
+  <div class="in">
+    <a class="logo" href="/" aria-label="생활한입 홈">
+      <img src="/profile.jpg" alt="" width="44" height="44">
+      <span><b>생활한입</b><small>생활 계산기 · 살림 정보</small></span>
+    </a>
+    <form class="find" action="/tools/" role="search">
+      <label for="find-q" class="sr">계산기 찾기</label>
+      <input id="find-q" name="q" type="search" placeholder="계산기 찾기 (예: 주휴수당)" autocomplete="off">
+      <button type="submit" aria-label="찾기"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+    </form>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="gnb">메뉴</button>
+  </div>
+</header>
+<nav class="gnb" id="gnb" aria-label="주 메뉴">
+  <div class="in">
+    <ul>
+      <li class="has-sub">
+        <a href="/tools/">전체 계산기</a>
+        <div class="sub">
+          <div><b>급여·근로</b>
+            <a href="/tools/four-insurance/">4대보험 계산기</a>
+            <a href="/tools/weekly-holiday-pay/">주휴수당 계산기</a>
+            <a href="/tools/hourly-monthly/">시급 ↔ 월급 환산</a>
+            <a href="/tools/severance-pay/">퇴직금 계산기</a>
+          </div>
+          <div><b>생활요금</b>
+            <a href="/tools/electricity-bill/">전기요금 계산기</a>
+          </div>
+        </div>
+      </li>
+      <li><a href="/tools/#pay">급여·근로</a></li>
+      <li><a href="/tools/#bill">생활요금</a></li>
+      <li><a href="/links/">영상 속 살림템</a></li>
+      <li><a href="/about/">생활한입 소개</a></li>
+    </ul>
+  </div>
+</nav>
+<div class="page-head"><div class="in"><div class="crumb"><a href="/">홈</a> › 영상 속 살림템</div><h1>영상 속 살림템</h1><p>영상에 나온 번호나 제품 이름으로 찾아보세요. 최신 영상 순서예요.</p></div></div>
+<main id="main" class="content">
+  <p class="note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 가격과 재고는 쿠팡에서 수시로 바뀌니 링크에서 확인해 주세요.</p>
+  <div class="field">
+    <label for="q">번호나 제품 이름</label>
+    <input id="q" type="search" inputmode="search" placeholder="예: 24 또는 음식물" autocomplete="off">
+    <div class="hint" id="count"></div>
+  </div>
+  <ul class="plist" id="list"></ul>
+  <p class="note" id="empty" hidden>찾는 번호가 없어요. 영상 속 번호를 다시 확인해 주세요.</p>
+</main>
+<style>
+.plist { list-style: none; margin: 8px 0 0; padding: 0; border-top: 2px solid var(--ink); }
+.plist a { display: grid; grid-template-columns: 76px 1fr auto; gap: 14px; align-items: center; padding: 12px 2px; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--ink); }
+.plist .ph { position: relative; width: 76px; height: 76px; }
+.plist img { width: 76px; height: 76px; object-fit: cover; border-radius: 6px; background: var(--bg); display: block; }
+.plist em { position: absolute; left: -4px; top: -4px; background: #2f3338; color: #fff; font-style: normal; font-size: 13px; font-weight: 800; padding: 1px 7px; border-radius: 4px; }
+.plist b { display: block; font-size: 15.5px; line-height: 1.45; }
+.plist small { display: block; color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+.plist .go { background: var(--navy); color: #fff; font-weight: 700; font-size: 13px; padding: 8px 12px; border-radius: 6px; white-space: nowrap; }
+@media (max-width: 420px) { .plist a { grid-template-columns: 64px 1fr; } .plist .ph, .plist img { width: 64px; height: 64px; } .plist .go { grid-column: 1 / -1; text-align: center; } }
+</style>
+<script>
+(function () {
+  var list = document.getElementById("list"), q = document.getElementById("q");
+  var count = document.getElementById("count"), empty = document.getElementById("empty"), items = [];
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function render() {
+    var term = q.value.trim().toLowerCase().replace(/번$/, "");
+    var shown = items.filter(function (p) {
+      if (!term) return true;
+      if (/^\d+$/.test(term)) return String(p.number) === term;
+      return (p.name + " " + (p.option || "") + " " + (p.keywords || "")).toLowerCase().indexOf(term) !== -1;
+    });
+    list.innerHTML = shown.map(function (p) {
+      return '<li><a href="' + esc(p.link) + '" target="_blank" rel="noopener sponsored">' +
+        '<span class="ph">' + (p.image ? '<img src="/' + esc(p.image) + '" alt="" loading="lazy">' : '') + '<em>' + p.number + '</em></span>' +
+        '<span><b>' + esc(p.name) + '</b>' + (p.option ? '<small>' + esc(p.option) + '</small>' : '') + '</span>' +
+        '<span class="go">쿠팡에서 보기</span></a></li>';
+    }).join("");
+    count.textContent = term ? shown.length + "개 찾음" : "전체 " + items.length + "개";
+    empty.hidden = shown.length > 0;
+  }
+  q.addEventListener("input", render);
+  var m = location.search.match(/[?&]n=(\d+)/) || location.hash.match(/^#(\d+)$/);
+  if (m) q.value = m[1];
+  fetch("/products.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (d) {
+    items = (d.products || []).sort(function (a, b) { return b.number - a.number; }); render();
+  }).catch(function () { count.textContent = "목록을 불러오지 못했어요. 잠시 후 다시 열어 주세요."; });
+})();
+</script>
+<footer class="site-foot">
+  <div class="in">
+    <nav aria-label="사이트 안내">
+      <a href="/about/">생활한입 소개</a>
+      <a href="/privacy"><b>개인정보처리방침</b></a>
+      <a href="/terms">이용약관</a>
+      <a href="/tools/">전체 계산기</a>
+    </nav>
+    <p>생활한입은 4대보험·주휴수당·전기요금처럼 매달 확인하는 생활 숫자를 쉽게 계산하도록 돕는 무료 사이트입니다.
+      계산 결과는 참고용이며, 기준 숫자는 각 계산기 페이지에 출처와 확인 날짜를 적어 두었습니다.</p>
+    <p>영상 속 제품 링크는 쿠팡 파트너스 링크입니다. 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    <p class="copy">© 2026 생활한입 (life1bite.com)</p>
+  </div>
+</footer>
+<script>
+(function () {
+  var b = document.querySelector(".menu-btn"), n = document.getElementById("gnb");
+  if (b && n) b.addEventListener("click", function () {
+    var open = n.classList.toggle("open"); b.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+})();
+</script>
+</body>
+</html>

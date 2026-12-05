@@ -10,17 +10,66 @@
 <meta property="og:title" content="4대보험 계산기 2026·2027 — 월급 넣으면 공제액 바로 | 생활한입">
 <meta property="og:description" content="월급만 넣으면 국민연금·건강보험·장기요양·고용보험 근로자 부담액과 실수령 전 공제 합계를 바로 계산해요. 2026년 요율과 2027년 바뀌는 요율 모두 반영.">
 <meta property="og:url" content="https://life1bite.com/tools/four-insurance/">
+<meta property="og:image" content="https://life1bite.com/profile.jpg">
 <meta property="og:site_name" content="생활한입">
 <link rel="icon" href="/profile.jpg">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="/assets/tool.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "4대보험 계산기", "url": "https://life1bite.com/tools/four-insurance/", "applicationCategory": "FinanceApplication", "operatingSystem": "All", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "inLanguage": "ko"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://life1bite.com/"}, {"@type": "ListItem", "position": 2, "name": "생활 계산기", "item": "https://life1bite.com/tools/"}, {"@type": "ListItem", "position": 3, "name": "4대보험 계산기", "item": "https://life1bite.com/tools/four-insurance/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "2027년에는 4대보험료가 얼마나 오르나요?", "acceptedAnswer": {"@type": "Answer", "text": "국민연금은 9.5%에서 10.0%로(근로자 4.75%→5.0%), 장기요양은 소득 대비 0.9448%에서 0.9994%로 오릅니다. 건강보험료율은 7.19%로 동결됐어요. 고용보험은 2027년 요율 변경 발표를 확인하지 못해 2026년 값(0.9%)으로 계산합니다."}}, {"@type": "Question", "name": "식대 같은 비과세 수당도 넣어야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 4대보험은 비과세 금액을 뺀 월 급여를 기준으로 계산해요. 월 20만 원까지의 식대 등은 빼고 입력하세요."}}, {"@type": "Question", "name": "실제 명세서와 몇십 원 차이가 나요.", "acceptedAnswer": {"@type": "Answer", "text": "보험료는 10원 미만을 버리고, 건강보험은 연말에 실제 보수로 다시 정산해요. 회사가 쓰는 보수월액이 입력한 금액과 다르면 차이가 날 수 있어요."}}, {"@type": "Question", "name": "산재보험은 왜 없나요?", "acceptedAnswer": {"@type": "Answer", "text": "산재보험료는 회사가 전액 내기 때문에 월급에서 빠지지 않아요."}}]}</script>
 </head>
 <body>
-<div class="wrap">
-  <div class="top"><a href="/">생활한입</a><nav><a href="/tools/">계산기</a><a href="/#products">영상 제품</a></nav></div>
-  <h1>4대보험 계산기</h1>
-  <p class="lead">월급(비과세 제외)을 넣으면 내 월급에서 빠지는 4대보험료를 바로 보여드려요.</p>
+<a class="skip" href="#main">본문 바로가기</a>
+<div class="util">
+  <div class="in">
+    <span>생활에 필요한 계산을 한입에</span>
+    <nav aria-label="생활한입 채널">
+      <a href="https://www.instagram.com/life1bite/" rel="noopener" target="_blank">인스타그램 @life1bite</a>
+    </nav>
+  </div>
+</div>
+<header class="masthead">
+  <div class="in">
+    <a class="logo" href="/" aria-label="생활한입 홈">
+      <img src="/profile.jpg" alt="" width="44" height="44">
+      <span><b>생활한입</b><small>생활 계산기 · 살림 정보</small></span>
+    </a>
+    <form class="find" action="/tools/" role="search">
+      <label for="find-q" class="sr">계산기 찾기</label>
+      <input id="find-q" name="q" type="search" placeholder="계산기 찾기 (예: 주휴수당)" autocomplete="off">
+      <button type="submit" aria-label="찾기"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+    </form>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="gnb">메뉴</button>
+  </div>
+</header>
+<nav class="gnb" id="gnb" aria-label="주 메뉴">
+  <div class="in">
+    <ul>
+      <li class="has-sub">
+        <a href="/tools/">전체 계산기</a>
+        <div class="sub">
+          <div><b>급여·근로</b>
+            <a href="/tools/four-insurance/">4대보험 계산기</a>
+            <a href="/tools/weekly-holiday-pay/">주휴수당 계산기</a>
+            <a href="/tools/hourly-monthly/">시급 ↔ 월급 환산</a>
+            <a href="/tools/severance-pay/">퇴직금 계산기</a>
+          </div>
+          <div><b>생활요금</b>
+            <a href="/tools/electricity-bill/">전기요금 계산기</a>
+          </div>
+        </div>
+      </li>
+      <li><a href="/tools/#pay">급여·근로</a></li>
+      <li><a href="/tools/#bill">생활요금</a></li>
+      <li><a href="/links/">영상 속 살림템</a></li>
+      <li><a href="/about/">생활한입 소개</a></li>
+    </ul>
+  </div>
+</nav>
+<div class="page-head"><div class="in"><div class="crumb"><a href="/">홈</a> › <a href="/tools/">생활 계산기</a> › <a href="/tools/#pay">급여·근로</a></div><h1>4대보험 계산기</h1><p>월급(비과세 제외)을 넣으면 내 월급에서 빠지는 4대보험료를 바로 보여드려요.</p></div></div>
+<main id="main" class="content">
   <div class="card">
     <div class="field">
       <label for="pay">월 급여 (비과세 제외)</label>
@@ -106,10 +155,28 @@ run();
     <a href="/tools/severance-pay/">퇴직금 계산기</a>
   </div>
   <div class="ad-slot" data-slot="bottom"></div>
-  <footer>
-    <a href="/">홈</a> · <a href="/tools/">생활 계산기</a> · <a href="/privacy">개인정보처리방침</a> · <a href="/terms">이용약관</a><br>
-    © 생활한입
-  </footer>
-</div>
+</main>
+<footer class="site-foot">
+  <div class="in">
+    <nav aria-label="사이트 안내">
+      <a href="/about/">생활한입 소개</a>
+      <a href="/privacy"><b>개인정보처리방침</b></a>
+      <a href="/terms">이용약관</a>
+      <a href="/tools/">전체 계산기</a>
+    </nav>
+    <p>생활한입은 4대보험·주휴수당·전기요금처럼 매달 확인하는 생활 숫자를 쉽게 계산하도록 돕는 무료 사이트입니다.
+      계산 결과는 참고용이며, 기준 숫자는 각 계산기 페이지에 출처와 확인 날짜를 적어 두었습니다.</p>
+    <p>영상 속 제품 링크는 쿠팡 파트너스 링크입니다. 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    <p class="copy">© 2026 생활한입 (life1bite.com)</p>
+  </div>
+</footer>
+<script>
+(function () {
+  var b = document.querySelector(".menu-btn"), n = document.getElementById("gnb");
+  if (b && n) b.addEventListener("click", function () {
+    var open = n.classList.toggle("open"); b.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+})();
+</script>
 </body>
 </html>
