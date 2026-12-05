@@ -1,0 +1,11 @@
+# 생활한입 보안 헤더 (Cloudflare Pages). 광고(애드센스·애드핏)를 막지 않는 범위만 설정.
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Strict-Transport-Security: max-age=31536000
+  Content-Security-Policy: frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self'
+
+/preview/*
+  X-Robots-Tag: noindex, nofollow
