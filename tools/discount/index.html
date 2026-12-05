@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>할인율 계산기 — 30% 할인하면 얼마? 할인가·할인율 바로 | 생활한입</title>
+<meta name="description" content="정가와 할인율을 넣으면 할인가와 아끼는 돈을, 정가와 판매가를 넣으면 몇 % 할인인지 계산해요. 쿠폰 추가 할인(중복 할인)도 계산돼요.">
+<link rel="canonical" href="https://life1bite.com/tools/discount/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="할인율 계산기 — 30% 할인하면 얼마? 할인가·할인율 바로 | 생활한입">
+<meta property="og:description" content="정가와 할인율을 넣으면 할인가와 아끼는 돈을, 정가와 판매가를 넣으면 몇 % 할인인지 계산해요. 쿠폰 추가 할인(중복 할인)도 계산돼요.">
+<meta property="og:url" content="https://life1bite.com/tools/discount/">
+<meta property="og:image" content="https://life1bite.com/profile.jpg">
+<meta property="og:site_name" content="생활한입">
+<link rel="icon" href="/profile.jpg">
+<meta name="naver-site-verification" content="07d381d886720605725afe28e4bd2355602c3932">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" integrity="sha384-GIdEBaqGN9mNkDkMkzMHW8EKUqtpPIe/sLj1X7DIrnc9uPtLROJgmuDlh+3rBw0j" crossorigin="anonymous">
+<link rel="stylesheet" href="/assets/tool.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "할인율 계산기", "url": "https://life1bite.com/tools/discount/", "applicationCategory": "FinanceApplication", "operatingSystem": "All", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "inLanguage": "ko"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://life1bite.com/"}, {"@type": "ListItem", "position": 2, "name": "생활 계산기", "item": "https://life1bite.com/tools/"}, {"@type": "ListItem", "position": 3, "name": "할인율 계산기", "item": "https://life1bite.com/tools/discount/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "30% 할인 뒤에 10% 쿠폰이면 40% 할인인가요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 쿠폰은 이미 할인된 가격에 다시 적용돼서 전체 할인율은 37%예요. 1 − 0.7 × 0.9 = 0.37 이에요."}}, {"@type": "Question", "name": "할인율은 어떻게 구하나요?", "acceptedAnswer": {"@type": "Answer", "text": "(정가 − 판매가) ÷ 정가 × 100 이에요. 5만 원짜리를 3만 5천 원에 팔면 30% 할인이에요."}}, {"@type": "Question", "name": "원 단위 끝수는 어떻게 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "이 계산기는 1원 미만을 버려요. 쇼핑몰마다 10원·100원 단위로 처리하기도 해서 조금 다를 수 있어요."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+<div class="util">
+  <div class="in">
+    <span>생활에 필요한 내용을 한입에</span>
+    <nav aria-label="생활한입 채널">
+      <a href="https://www.youtube.com/channel/UCzvXV5MLp3lOP0j_37YCWeg" rel="noopener" target="_blank">유튜브</a>
+      <a href="https://www.instagram.com/life1bite/" rel="noopener" target="_blank">인스타그램</a>
+      <a href="https://www.tiktok.com/@life1bite" rel="noopener" target="_blank">틱톡</a>
+    </nav>
+  </div>
+</div>
+<header class="masthead">
+  <div class="in">
+    <a class="logo" href="/" aria-label="생활한입 홈">
+      <img src="/profile.jpg" alt="" width="44" height="44">
+      <span><b>생활한입</b><small>생활 계산기 · 살림 정보</small></span>
+    </a>
+    <p class="free-note">운영자가 필요해서 만든 <b>무료 사이트</b>입니다. 편히 이용하세요.</p>
+    <form class="find" action="/tools/" role="search">
+      <label for="find-q" class="sr">계산기 찾기</label>
+      <input id="find-q" name="q" type="search" placeholder="계산기 찾기 (예: 주휴수당)" autocomplete="off">
+      <button type="submit" aria-label="찾기"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+    </form>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="gnb">메뉴</button>
+  </div>
+</header>
+<nav class="gnb" id="gnb" aria-label="주 메뉴">
+  <div class="in">
+    <ul>
+      <li class="has-sub">
+        <a href="/tools/">전체 계산기</a>
+        <div class="sub">
+          <div><b>급여·근로</b>
+            <a href="/tools/four-insurance/">4대보험 계산기</a>
+            <a href="/tools/weekly-holiday-pay/">주휴수당 계산기</a>
+            <a href="/tools/hourly-monthly/">시급 ↔ 월급 환산</a>
+            <a href="/tools/severance-pay/">퇴직금 계산기</a>
+            <a href="/tools/annual-leave/">연차 계산기</a>
+            <b class="sub-b">생활 정보</b>
+            <a href="/tools/age-zodiac/">만 나이·띠 계산기</a>
+            <a href="/tools/d-day/">디데이 계산기</a>
+            <a href="/tools/discount/">할인율 계산기</a>
+          </div>
+          <div><b>생활요금</b>
+            <a href="/tools/electricity-bill/">전기요금 계산기</a>
+            <a href="/tools/appliance-electricity/">가전 전기요금 계산기</a>
+          </div>
+          <div><b>대출·저축</b>
+            <a href="/tools/loan-interest/">대출 이자 계산기</a>
+            <a href="/tools/deposit-interest/">예금 이자 계산기</a>
+            <a href="/tools/savings-interest/">적금 이자 계산기</a>
+            <b class="sub-b">집·부동산</b>
+            <a href="/tools/broker-fee/">중개수수료 계산기</a>
+            <a href="/tools/pyeong/">평수 계산기</a>
+          </div>
+        </div>
+      </li>
+      <li><a href="/links/">영상 속 살림템</a></li>
+      <li><a href="/about/">생활한입 소개</a></li>
+      <li><a href="/contact/">제안하기</a></li>
+    </ul>
+  </div>
+</nav>
+<div class="page-head"><div class="in"><div class="crumb"><a href="/">홈</a> › <a href="/tools/">생활 계산기</a> › <a href="/tools/#life">생활 정보</a></div><h1>할인율 계산기</h1><p>몇 % 할인하면 얼마인지, 이 가격이면 몇 % 할인인지 바로 계산해 드려요.</p></div></div>
+<main id="main" class="content">
+  <div class="card">
+    <div class="field">
+      <label for="price">정가</label>
+      <input id="price" type="text" inputmode="numeric" value="39,900">
+    </div>
+    <div class="row">
+      <div class="field"><label for="pct">할인율 (%)</label><input id="pct" type="text" inputmode="decimal" value="30"></div>
+      <div class="field"><label for="extra">추가 쿠폰 (%)</label><input id="extra" type="text" inputmode="decimal" value="0"></div>
+    </div>
+    <div class="chips"><button type="button" data-p="10">10%</button><button type="button" data-p="20">20%</button><button type="button" data-p="30">30%</button><button type="button" data-p="50">50%</button></div>
+  </div>
+
+  <div class="card result" aria-live="polite">
+    <div class="label">할인된 가격</div>
+    <div class="big" id="final">-</div>
+    <table>
+      <tr><td>아끼는 돈</td><td id="r-saved">-</td></tr>
+      <tr id="row-first"><td>1차 할인가</td><td id="r-first">-</td></tr>
+      <tr><td>전체 할인율</td><td id="r-total">-</td></tr>
+    </table>
+  </div>
+
+  <div class="ad-slot" data-slot="top"></div>
+
+  <h2>이 가격이면 몇 % 할인?</h2>
+  <div class="card">
+    <div class="row">
+      <div class="field"><label for="p2">정가</label><input id="p2" type="text" inputmode="numeric" value="50,000"></div>
+      <div class="field"><label for="s2">판매가</label><input id="s2" type="text" inputmode="numeric" value="35,000"></div>
+    </div>
+    <p class="big" id="rate2" style="margin:10px 0 0">-</p>
+  </div>
+
+  <h2>어떻게 계산했나요</h2>
+  <table class="tbl">
+    <tr><th>항목</th><th>계산</th></tr>
+    <tr><td>할인가</td><td>정가 × (1 − 할인율)</td></tr>
+    <tr><td>쿠폰 추가</td><td>할인가 × (1 − 쿠폰 할인율)</td></tr>
+    <tr><td>할인율</td><td>(정가 − 판매가) ÷ 정가 × 100</td></tr>
+  </table>
+
+<script type="module">
+import { discount, discountRate, fmt } from "/assets/calc/life.js";
+const $ = (id) => document.getElementById(id);
+const num = (s) => Number(String(s).replace(/[^\d.]/g, "")) || 0;
+function run() {
+  const r = discount(num($("price").value), num($("pct").value), num($("extra").value));
+  $("final").textContent = fmt(r.final) + "원";
+  $("r-saved").textContent = fmt(r.saved) + "원";
+  $("row-first").hidden = !num($("extra").value);
+  $("r-first").textContent = fmt(r.first) + "원";
+  $("r-total").textContent = r.totalPct + "%";
+}
+function run2() { $("rate2").textContent = discountRate(num($("p2").value), num($("s2").value)) + "% 할인"; }
+["price", "p2", "s2"].forEach((id) => $(id).addEventListener("input", (e) => { const v = num(e.target.value); e.target.value = v ? fmt(v) : ""; id === "price" ? run() : run2(); }));
+["pct", "extra"].forEach((id) => $(id).addEventListener("input", run));
+document.querySelectorAll("[data-p]").forEach((b) => b.addEventListener("click", () => { $("pct").value = b.dataset.p; run(); }));
+run(); run2();
+</script>
+  <div class="ad-slot" data-slot="mid"></div>
+  <h2>자주 묻는 질문</h2>
+  <details><summary>30% 할인 뒤에 10% 쿠폰이면 40% 할인인가요?</summary><p>아니요. 쿠폰은 이미 할인된 가격에 다시 적용돼서 전체 할인율은 37%예요. 1 − 0.7 × 0.9 = 0.37 이에요.</p></details>
+  <details><summary>할인율은 어떻게 구하나요?</summary><p>(정가 − 판매가) ÷ 정가 × 100 이에요. 5만 원짜리를 3만 5천 원에 팔면 30% 할인이에요.</p></details>
+  <details><summary>원 단위 끝수는 어떻게 하나요?</summary><p>이 계산기는 1원 미만을 버려요. 쇼핑몰마다 10원·100원 단위로 처리하기도 해서 조금 다를 수 있어요.</p></details>
+  <p class="note">이 계산기는 참고용입니다. 실제 금액은 회사·기관의 계산 방식, 비과세 항목, 공제 조건에 따라 다를 수 있어요. 기준 숫자는 페이지에 적힌 날짜에 확인한 값입니다.</p>
+  <h2>같이 쓰면 좋은 계산기</h2>
+  <div class="related">
+    <a href="/tools/savings-interest/">적금 이자 계산기</a>
+    <a href="/tools/appliance-electricity/">가전 전기요금 계산기</a>
+    <a href="/tools/d-day/">디데이 계산기</a>
+  </div>
+  <div class="ad-slot" data-slot="bottom"></div>
+</main>
+<footer class="site-foot">
+  <div class="in">
+    <nav aria-label="사이트 안내">
+      <a href="/about/">생활한입 소개</a>
+      <a href="/contact/">제안하기</a>
+      <a href="/privacy"><b>개인정보처리방침</b></a>
+      <a href="/terms">이용약관</a>
+      <a href="/tools/">전체 계산기</a>
+    </nav>
+    <p>생활한입은 4대보험·주휴수당·전기요금처럼 매달 확인하는 생활 숫자를 쉽게 계산하도록 돕는 무료 사이트입니다.
+      계산 결과는 참고용이며, 기준 숫자는 각 계산기 페이지에 출처와 확인 날짜를 적어 두었습니다.</p>
+    <p>영상 속 제품 링크는 쿠팡 파트너스 링크입니다. 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    <p class="copy">© 2026 생활한입 (life1bite.com)</p>
+  </div>
+</footer>
+<script>
+(function () {
+  var b = document.querySelector(".menu-btn"), n = document.getElementById("gnb");
+  if (b && n) b.addEventListener("click", function () {
+    var open = n.classList.toggle("open"); b.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+})();
+</script>
+</body>
+</html>
