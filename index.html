@@ -3,169 +3,324 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>생활한입 | 검증된 생활 꿀팁 채널</title>
-<meta name="description" content="생활한입 영상 속 제품 링크 모음. 영상에 나온 번호로 찾아보세요.">
-<meta name="robots" content="noindex">
-<link rel="icon" href="profile.jpg">
-<style>
-  :root {
-    --bg: #fffaf0;
-    --card: #ffffff;
-    --ink: #2b2420;
-    --muted: #8a7c72;
-    --line: #f0e3d6;
-    --accent: #1f6fc2;
-    --accent-ink: #ffffff;
-    --badge: #2b2420;
-    --shadow: 0 6px 18px rgba(80, 50, 30, 0.08);
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #171412; --card: #221e1b; --ink: #f4ece6; --muted: #a8998d;
-      --line: #342d28; --accent: #5aa2ec; --badge: #f4ece6; --shadow: none;
-    }
-  }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; background: var(--bg); color: var(--ink); }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
-    -webkit-font-smoothing: antialiased;
-  }
-  .wrap { max-width: 520px; margin: 0 auto; padding: 28px 16px 48px; }
-  header { text-align: center; }
-  .avatar {
-    width: 96px; height: 96px; border-radius: 50%; object-fit: cover;
-    border: 3px solid var(--card); box-shadow: 0 0 0 3px #f6c33c;
-    background: #fff; display: block; margin: 0 auto;
-  }
-  .avatar-fallback {
-    width: 96px; height: 96px; border-radius: 50%; margin: 0 auto;
-    background: var(--accent); color: var(--accent-ink); display: none;
-    align-items: center; justify-content: center; font-weight: 800; font-size: 26px;
-    box-shadow: 0 0 0 3px var(--card), 0 0 0 6px var(--accent);
-  }
-  .tagline { margin-top: 14px; color: var(--accent); font-weight: 700; font-size: 14px; letter-spacing: 0.2px; }
-  h1 { margin: 2px 0 4px; font-size: 28px; font-weight: 800; letter-spacing: -0.5px; }
-  .handle { color: var(--muted); font-size: 14px; }
-  .handle a { color: inherit; text-decoration: none; }
-  .disclosure {
-    margin: 16px 0 0; padding: 10px 12px; border-radius: 12px; background: var(--card);
-    border: 1px solid var(--line); color: var(--muted); font-size: 12px; line-height: 1.5;
-    word-break: keep-all;
-  }
-  .search {
-    position: sticky; top: 0; z-index: 5; margin: 18px -16px 0; padding: 10px 16px;
-    background: var(--bg);
-  }
-  .search label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  .search input {
-    width: 100%; font-size: 16px; padding: 14px 16px 14px 44px; border-radius: 999px;
-    border: 2px solid var(--line); background: var(--card) no-repeat 16px center / 18px;
-    color: var(--ink); outline: none; box-shadow: var(--shadow);
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a7c72' stroke-width='2.5' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E");
-  }
-  .search input:focus { border-color: var(--accent); }
-  .count { color: var(--muted); font-size: 13px; margin: 8px 4px 0; }
-  ul { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 12px; }
-  li a {
-    display: grid; grid-template-columns: 84px 1fr auto; gap: 12px; align-items: center;
-    padding: 10px; border-radius: 16px; background: var(--card); border: 1px solid var(--line);
-    color: inherit; text-decoration: none; box-shadow: var(--shadow); min-height: 104px;
-  }
-  li a:active { transform: scale(0.99); }
-  .thumb { position: relative; width: 84px; height: 84px; }
-  .thumb img { width: 84px; height: 84px; border-radius: 12px; object-fit: cover; background: var(--line); display: block; }
-  .num {
-    position: absolute; left: -6px; top: -6px; min-width: 30px; height: 30px; padding: 0 6px;
-    border-radius: 999px; background: var(--badge); color: var(--bg); font-weight: 800; font-size: 15px;
-    display: flex; align-items: center; justify-content: center; border: 2px solid var(--card);
-  }
-  .name { font-size: 15px; font-weight: 700; line-height: 1.4; word-break: keep-all; }
-  .opt { color: var(--muted); font-size: 12px; margin-top: 4px; }
-  .go {
-    background: var(--accent); color: var(--accent-ink); font-weight: 800; font-size: 13px;
-    padding: 9px 12px; border-radius: 999px; white-space: nowrap;
-  }
-  .empty { text-align: center; color: var(--muted); padding: 32px 0; display: none; }
-  footer { margin-top: 28px; text-align: center; color: var(--muted); font-size: 12px; line-height: 1.6; }
-  @media (max-width: 360px) {
-    li a { grid-template-columns: 72px 1fr; }
-    .thumb, .thumb img { width: 72px; height: 72px; }
-    .go { grid-column: 1 / -1; text-align: center; }
-  }
-</style>
+<title>생활한입 | 4대보험·주휴수당·전기요금 생활 계산기</title>
+<meta name="description" content="월급에서 빠지는 4대보험, 알바 주휴수당, 시급 월급 환산, 퇴직금, 겨울 전기요금까지. 2027년 바뀌는 기준을 반영한 무료 생활 계산기와 생활한입 영상 속 살림템.">
+<link rel="canonical" href="https://life1bite.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="생활한입 | 4대보험·주휴수당·전기요금 생활 계산기">
+<meta property="og:description" content="월급에서 빠지는 4대보험, 알바 주휴수당, 시급 월급 환산, 퇴직금, 겨울 전기요금까지. 2027년 바뀌는 기준을 반영한 무료 생활 계산기와 생활한입 영상 속 살림템.">
+<meta property="og:url" content="https://life1bite.com/">
+<meta property="og:image" content="https://life1bite.com/profile.jpg">
+<meta property="og:site_name" content="생활한입">
+<link rel="icon" href="/profile.jpg">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/tool.css">
+<link rel="stylesheet" href="/assets/home.css">
+
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <img class="avatar" src="profile.jpg" alt="생활한입 프로필 사진"
-         onerror="this.style.display='none';document.querySelector('.avatar-fallback').style.display='flex'">
-    <div class="avatar-fallback" aria-hidden="true">한입</div>
-    <div class="tagline">검증된 생활 꿀팁 채널</div>
-    <h1>생활한입</h1>
-    <div class="handle"><a href="https://www.instagram.com/life1bite/" rel="noopener">@life1bite</a></div>
-    <p class="disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
-  </header>
+<a class="skip" href="#main">본문 바로가기</a>
+<div class="util">
+  <div class="in">
+    <span>생활에 필요한 계산을 한입에</span>
+    <nav aria-label="생활한입 채널">
+      <a href="https://www.instagram.com/life1bite/" rel="noopener" target="_blank">인스타그램 @life1bite</a>
+    </nav>
+  </div>
+</div>
+<header class="masthead">
+  <div class="in">
+    <a class="logo" href="/" aria-label="생활한입 홈">
+      <img src="/profile.jpg" alt="" width="44" height="44">
+      <span><b>생활한입</b><small>생활 계산기 · 살림 정보</small></span>
+    </a>
+    <form class="find" action="/tools/" role="search">
+      <label for="find-q" class="sr">계산기 찾기</label>
+      <input id="find-q" name="q" type="search" placeholder="계산기 찾기 (예: 주휴수당)" autocomplete="off">
+      <button type="submit" aria-label="찾기"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+    </form>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="gnb">메뉴</button>
+  </div>
+</header>
+<nav class="gnb" id="gnb" aria-label="주 메뉴">
+  <div class="in">
+    <ul>
+      <li class="has-sub">
+        <a href="/tools/">전체 계산기</a>
+        <div class="sub">
+          <div><b>급여·근로</b>
+            <a href="/tools/four-insurance/">4대보험 계산기</a>
+            <a href="/tools/weekly-holiday-pay/">주휴수당 계산기</a>
+            <a href="/tools/hourly-monthly/">시급 ↔ 월급 환산</a>
+            <a href="/tools/severance-pay/">퇴직금 계산기</a>
+          </div>
+          <div><b>생활요금</b>
+            <a href="/tools/electricity-bill/">전기요금 계산기</a>
+          </div>
+        </div>
+      </li>
+      <li><a href="/tools/#pay">급여·근로</a></li>
+      <li><a href="/tools/#bill">생활요금</a></li>
+      <li><a href="/links/">영상 속 살림템</a></li>
+      <li><a href="/about/">생활한입 소개</a></li>
+    </ul>
+  </div>
+</nav>
+<main id="main">
+  <section class="hero" aria-roledescription="carousel" aria-label="이달의 안내">
+    <div class="in">
+      <div class="slides">
+        <article class="slide on" aria-label="1 / 3">
+          <p class="kicker">2027년 1월부터</p>
+          <h2>최저임금 시급 10,700원,<br>내 월급과 주휴수당은?</h2>
+          <p class="desc">주 40시간이면 월 2,236,300원. 근무시간을 넣고 직접 확인해 보세요.</p>
+          <a class="btn" href="/tools/weekly-holiday-pay/">주휴수당 계산하기</a>
+          <svg class="art" viewBox="0 0 220 180" aria-hidden="true"><rect x="40" y="20" width="120" height="150" rx="14" fill="#fff" stroke="#1d4f91" stroke-width="5"/><rect x="58" y="40" width="84" height="34" rx="6" fill="#eaf1fa"/><text x="134" y="64" text-anchor="end" font-size="20" font-weight="800" fill="#163d70">10,700</text><g fill="#1d4f91"><rect x="58" y="88" width="22" height="18" rx="4"/><rect x="89" y="88" width="22" height="18" rx="4"/><rect x="120" y="88" width="22" height="18" rx="4"/><rect x="58" y="114" width="22" height="18" rx="4"/><rect x="89" y="114" width="22" height="18" rx="4"/><rect x="58" y="140" width="22" height="18" rx="4"/><rect x="89" y="140" width="22" height="18" rx="4"/></g><rect x="120" y="114" width="22" height="44" rx="4" fill="#f6c33c"/><circle cx="182" cy="44" r="26" fill="#f6c33c"/><text x="182" y="52" text-anchor="middle" font-size="22" font-weight="800" fill="#163d70">₩</text></svg>
+        </article>
+        <article class="slide" aria-label="2 / 3">
+          <p class="kicker">2027년 요율 반영</p>
+          <h2>국민연금 10%, 장기요양 인상.<br>내년 월급에서 얼마 더 빠질까요?</h2>
+          <p class="desc">월급만 넣으면 2026년과 2027년 4대보험료를 바로 비교할 수 있어요.</p>
+          <a class="btn" href="/tools/four-insurance/">4대보험 계산하기</a>
+          <svg class="art" viewBox="0 0 220 180" aria-hidden="true"><rect x="30" y="26" width="150" height="132" rx="10" fill="#fff" stroke="#1d4f91" stroke-width="5"/><path d="M52 60h106M52 86h106M52 112h70" stroke="#c9d6ea" stroke-width="10" stroke-linecap="round"/><path d="M52 60h50M52 86h80" stroke="#1d4f91" stroke-width="10" stroke-linecap="round"/><circle cx="170" cy="132" r="30" fill="#f6c33c"/><path d="M158 132l9 9 16-18" fill="none" stroke="#163d70" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </article>
+        <article class="slide" aria-label="3 / 3">
+          <p class="kicker">겨울철 전기요금</p>
+          <h2>전기장판·히터 쓰는 달,<br>누진 몇 단계인지 확인하세요</h2>
+          <p class="desc">사용량만 넣으면 누진 구간과 청구 예상액을 보여드려요.</p>
+          <a class="btn" href="/tools/electricity-bill/">전기요금 계산하기</a>
+          <svg class="art" viewBox="0 0 220 180" aria-hidden="true"><path d="M110 18c-36 0-60 26-60 58 0 22 12 36 24 48 6 6 8 12 8 20h56c0-8 2-14 8-20 12-12 24-26 24-48 0-32-24-58-60-58z" fill="#fff6d9" stroke="#1d4f91" stroke-width="5"/><path d="M104 54l-16 34h26l-12 32" fill="none" stroke="#f6a800" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><rect x="84" y="148" width="52" height="12" rx="4" fill="#1d4f91"/><rect x="90" y="164" width="40" height="10" rx="4" fill="#1d4f91"/></svg>
+        </article>
+      </div>
+      <div class="slide-ctl">
+        <button type="button" class="prev" aria-label="이전 안내">‹</button>
+        <span class="pos">1 / 3</span>
+        <button type="button" class="next" aria-label="다음 안내">›</button>
+      </div>
+    </div>
+  </section>
 
-  <div class="search">
-    <label for="q">제품 번호나 이름으로 검색</label>
-    <input id="q" type="search" inputmode="search" placeholder="영상 속 번호나 제품 이름 검색" autocomplete="off">
-    <div class="count" id="count"></div>
+  <div class="in desk-wrap">
+    <section class="desk" aria-labelledby="desk-title">
+      <div class="desk-head">
+        <h2 id="desk-title">바로 계산하기</h2>
+        <div class="tabs" role="tablist">
+          <button role="tab" aria-selected="true" aria-controls="p-ins" id="t-ins">4대보험</button>
+          <button role="tab" aria-selected="false" aria-controls="p-hol" id="t-hol">주휴수당</button>
+          <button role="tab" aria-selected="false" aria-controls="p-elec" id="t-elec">전기요금</button>
+          <button role="tab" aria-selected="false" aria-controls="p-wage" id="t-wage">시급 ↔ 월급</button>
+        </div>
+      </div>
+
+      <div class="panel" role="tabpanel" id="p-ins" aria-labelledby="t-ins">
+        <div class="form">
+          <label for="ins-pay">월 급여 (비과세 제외)</label>
+          <input id="ins-pay" type="text" inputmode="numeric" value="3,000,000" data-money>
+          <label for="ins-year">기준 연도</label>
+          <select id="ins-year"><option value="2026">2026년</option><option value="2027">2027년 1월부터</option></select>
+        </div>
+        <div class="out" aria-live="polite">
+          <span>한 달 4대보험 (근로자 부담)</span>
+          <strong id="ins-out">-</strong>
+          <ul id="ins-list"></ul>
+          <a href="/tools/four-insurance/">자세히 계산하기</a>
+        </div>
+      </div>
+
+      <div class="panel" role="tabpanel" id="p-hol" aria-labelledby="t-hol" hidden>
+        <div class="form">
+          <label for="hol-wage">시급 (원)</label>
+          <input id="hol-wage" type="text" inputmode="numeric" value="10,320" data-money>
+          <label for="hol-hours">1주 근무시간</label>
+          <input id="hol-hours" type="number" inputmode="decimal" value="20" min="0" max="68" step="0.5">
+        </div>
+        <div class="out" aria-live="polite">
+          <span>1주 주휴수당</span>
+          <strong id="hol-out">-</strong>
+          <ul id="hol-list"></ul>
+          <a href="/tools/weekly-holiday-pay/">자세히 계산하기</a>
+        </div>
+      </div>
+
+      <div class="panel" role="tabpanel" id="p-elec" aria-labelledby="t-elec" hidden>
+        <div class="form">
+          <label for="el-kwh">한 달 사용량 (kWh)</label>
+          <input id="el-kwh" type="number" inputmode="numeric" value="350" min="0">
+          <label for="el-month">사용한 달</label>
+          <select id="el-month"></select>
+        </div>
+        <div class="out" aria-live="polite">
+          <span>청구 예상액</span>
+          <strong id="el-out">-</strong>
+          <ul id="el-list"></ul>
+          <a href="/tools/electricity-bill/">자세히 계산하기</a>
+        </div>
+      </div>
+
+      <div class="panel" role="tabpanel" id="p-wage" aria-labelledby="t-wage" hidden>
+        <div class="form">
+          <label for="wg-hourly">시급 (원)</label>
+          <input id="wg-hourly" type="text" inputmode="numeric" value="10,700" data-money>
+          <label for="wg-hours">1주 근무시간</label>
+          <input id="wg-hours" type="number" inputmode="decimal" value="40" min="0" max="68" step="0.5">
+        </div>
+        <div class="out" aria-live="polite">
+          <span>월급 (주휴 포함)</span>
+          <strong id="wg-out">-</strong>
+          <ul id="wg-list"></ul>
+          <a href="/tools/hourly-monthly/">자세히 계산하기</a>
+        </div>
+      </div>
+    </section>
+
+    <aside class="finder" aria-labelledby="finder-title">
+      <h2 id="finder-title">영상 속 제품 찾기</h2>
+      <p>유튜브·인스타·틱톡 영상에 나온 번호를 넣으세요.</p>
+      <form action="/links/" class="finder-form">
+        <label for="finder-n" class="sr">제품 번호</label>
+        <input id="finder-n" name="n" type="number" inputmode="numeric" min="1" placeholder="번호 (예: 24)">
+        <button type="submit">찾기</button>
+      </form>
+      <a class="finder-all" href="/links/">영상 속 살림템 전체 보기</a>
+    </aside>
   </div>
 
-  <ul id="list"></ul>
-  <div class="empty" id="empty">찾는 제품이 없어요. 번호를 다시 확인해 주세요.</div>
+  <section class="in board" aria-label="계산기 분류">
+    <div class="col">
+      <h2>급여·근로 계산기</h2>
+      <ul>
+        <li><a href="/tools/four-insurance/"><b>4대보험 계산기</b><span>월급에서 빠지는 국민연금·건강·장기요양·고용보험</span></a></li>
+        <li><a href="/tools/weekly-holiday-pay/"><b>주휴수당 계산기</b><span>주 15시간 이상 알바·시급제</span></a></li>
+        <li><a href="/tools/hourly-monthly/"><b>시급 ↔ 월급 환산</b><span>주휴 포함 209시간 기준</span></a></li>
+        <li><a href="/tools/severance-pay/"><b>퇴직금 계산기</b><span>입사일·퇴직일·3개월 급여로</span></a></li>
+      </ul>
+    </div>
+    <div class="col">
+      <h2>생활요금 계산기</h2>
+      <ul>
+        <li><a href="/tools/electricity-bill/"><b>전기요금 계산기</b><span>주택용 누진제 구간과 청구 예상액</span></a></li>
+      </ul>
+      <div class="notice">
+        <h3>기준 업데이트</h3>
+        <ul>
+          <li><time datetime="2026-12-05">12.05</time> 2027년 최저임금 10,700원 반영</li>
+          <li><time datetime="2026-12-05">12.05</time> 2027년 국민연금·장기요양 요율 반영</li>
+          <li><time datetime="2026-12-05">12.05</time> 주택용 전기요금 단가 확인</li>
+        </ul>
+      </div>
+    </div>
+  </section>
 
-  <footer>
-    가격과 재고는 쿠팡에서 수시로 바뀌니 링크에서 확인해 주세요.<br>
-    © 생활한입
-  </footer>
-</div>
+  <section class="in picks" aria-labelledby="picks-title">
+    <div class="picks-head">
+      <h2 id="picks-title">영상 속 살림템</h2>
+      <a href="/links/">전체 보기</a>
+    </div>
+    <ul id="picks"></ul>
+    <p class="note">쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 가격은 링크에서 확인해 주세요.</p>
+  </section>
+</main>
 
 <script>
+// 예전 프로필 링크(?n=3, #3)로 들어오면 제품 목록으로 보낸다
 (function () {
-  var list = document.getElementById("list");
-  var q = document.getElementById("q");
-  var count = document.getElementById("count");
-  var empty = document.getElementById("empty");
-  var items = [];
+  var m = location.search.match(/[?&]n=(\d+)/) || location.hash.match(/^#(\d+)$/);
+  if (m) location.replace("/links/?n=" + m[1]);
+})();
+</script>
+<script type="module">
+import { fourInsurance, weeklyHolidayPay, electricityBill, hourlyToMonthly, fmt } from "/assets/calc/life.js";
+const $ = (id) => document.getElementById(id);
+const num = (s) => Number(String(s).replace(/[^\d.]/g, "")) || 0;
+const li = (rows) => rows.map(([k, v]) => "<li><span>" + k + "</span><b>" + v + "</b></li>").join("");
 
-  function esc(s) {
-    return String(s).replace(/[&<>"']/g, function (c) {
-      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
-    });
-  }
+function ins() {
+  const r = fourInsurance(num($("ins-pay").value), Number($("ins-year").value));
+  $("ins-out").textContent = fmt(r.total) + "원";
+  $("ins-list").innerHTML = li([["국민연금", fmt(r.pension) + "원"], ["건강보험", fmt(r.health) + "원"], ["장기요양", fmt(r.ltc) + "원"], ["고용보험", fmt(r.employment) + "원"]]);
+}
+function hol() {
+  const r = weeklyHolidayPay(num($("hol-wage").value), num($("hol-hours").value));
+  $("hol-out").textContent = r.eligible ? fmt(r.weekly) + "원" : "대상 아님";
+  $("hol-list").innerHTML = r.eligible ? li([["주휴시간", Math.round(r.hours * 100) / 100 + "시간"], ["한 달 평균", fmt(r.monthly) + "원"]]) : "<li><span>1주 15시간 미만은 주휴수당이 없어요</span></li>";
+}
+const sel = $("el-month"), now = new Date().getMonth() + 1;
+for (let m = 1; m <= 12; m++) sel.add(new Option(m + "월", m, false, m === now));
+function elec() {
+  const r = electricityBill($("el-kwh").value, sel.value);
+  $("el-out").textContent = fmt(r.total) + "원";
+  $("el-list").innerHTML = li([["누진 단계", r.tier + "단계" + (r.summer ? " (하계)" : "")], ["전력량요금", fmt(r.energy) + "원"], ["세금·기금", fmt(r.vat + r.fund) + "원"]]);
+}
+function wage() {
+  const r = hourlyToMonthly(num($("wg-hourly").value), num($("wg-hours").value));
+  $("wg-out").textContent = fmt(r.monthly) + "원";
+  $("wg-list").innerHTML = li([["월 환산 시간", r.hours + "시간"]]);
+}
+const runs = { "ins": ins, "hol": hol, "el": elec, "wg": wage };
+document.querySelectorAll(".desk input, .desk select").forEach((el) => {
+  const key = el.id.split("-")[0];
+  el.addEventListener("input", () => {
+    if (el.hasAttribute("data-money")) { const v = num(el.value); el.value = v ? fmt(v) : ""; }
+    runs[key]();
+  });
+  el.addEventListener("change", () => runs[key]());
+});
+Object.values(runs).forEach((f) => f());
 
-  function render() {
-    var term = q.value.trim().toLowerCase().replace(/번$/, "");
-    var shown = items.filter(function (p) {
-      if (!term) return true;
-      if (/^\d+$/.test(term)) return String(p.number) === term;
-      return (p.name + " " + (p.option || "") + " " + (p.keywords || "")).toLowerCase().indexOf(term) !== -1;
-    });
-    list.innerHTML = shown.map(function (p) {
-      return '<li><a href="' + esc(p.link) + '" target="_blank" rel="noopener sponsored">' +
-        '<span class="thumb"><img src="' + esc(p.image) + '" alt="" loading="lazy"><span class="num">' + p.number + '</span></span>' +
-        '<span><div class="name">' + esc(p.name) + '</div>' +
-        (p.option ? '<div class="opt">' + esc(p.option) + '</div>' : '') + '</span>' +
-        '<span class="go">보러가기</span></a></li>';
-    }).join("");
-    count.textContent = term ? shown.length + "개 찾음" : "전체 " + items.length + "개 · 최신순";
-    empty.style.display = shown.length ? "none" : "block";
-  }
+// 탭
+const tabs = [...document.querySelectorAll(".tabs [role=tab]")];
+tabs.forEach((t, i) => {
+  t.addEventListener("click", () => select(i));
+  t.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); const j = (i + (e.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length; select(j); tabs[j].focus(); }
+  });
+});
+function select(i) {
+  tabs.forEach((t, j) => { t.setAttribute("aria-selected", i === j); t.tabIndex = i === j ? 0 : -1; $(t.getAttribute("aria-controls")).hidden = i !== j; });
+}
+select(0);
 
-  q.addEventListener("input", render);
-  // ?n=3 또는 #3 으로 들어오면 그 번호만 보여줌
-  var m = (location.search.match(/[?&]n=(\d+)/) || location.hash.match(/^#(\d+)$/));
-  if (m) q.value = m[1];
+// 안내 슬라이드 (움직임 줄이기 설정이면 자동 넘김 안 함)
+const slides = [...document.querySelectorAll(".slide")], pos = document.querySelector(".slide-ctl .pos");
+let cur = 0, timer;
+function show(i) { cur = (i + slides.length) % slides.length; slides.forEach((s, j) => s.classList.toggle("on", j === cur)); pos.textContent = (cur + 1) + " / " + slides.length; }
+document.querySelector(".slide-ctl .prev").addEventListener("click", () => { show(cur - 1); stop(); });
+document.querySelector(".slide-ctl .next").addEventListener("click", () => { show(cur + 1); stop(); });
+function stop() { clearInterval(timer); }
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) timer = setInterval(() => show(cur + 1), 7000);
+document.querySelector(".hero").addEventListener("focusin", stop);
 
-  fetch("products.json", { cache: "no-store" })
-    .then(function (r) { return r.json(); })
-    .then(function (data) {
-      items = (data.products || []).sort(function (a, b) { return b.number - a.number; });
-      render();
-    })
-    .catch(function () { count.textContent = "목록을 불러오지 못했어요. 잠시 후 다시 열어주세요."; });
+// 영상 속 살림템 최신 4개
+fetch("/products.json", { cache: "no-store" }).then((r) => r.json()).then((d) => {
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const items = (d.products || []).sort((a, b) => b.number - a.number).slice(0, 4);
+  $("picks").innerHTML = items.map((p) =>
+    '<li><a href="' + esc(p.link) + '" target="_blank" rel="noopener sponsored">' +
+    '<span class="ph">' + (p.image ? '<img src="/' + esc(p.image) + '" alt="" loading="lazy">' : "") + '<em>' + p.number + '번</em></span>' +
+    '<b>' + esc(p.name) + '</b><span class="go">쿠팡에서 보기</span></a></li>').join("");
+}).catch(() => { $("picks").innerHTML = '<li class="empty">제품 목록을 불러오지 못했어요. <a href="/links/">전체 보기</a>에서 다시 시도해 주세요.</li>'; });
+</script>
+<footer class="site-foot">
+  <div class="in">
+    <nav aria-label="사이트 안내">
+      <a href="/about/">생활한입 소개</a>
+      <a href="/privacy"><b>개인정보처리방침</b></a>
+      <a href="/terms">이용약관</a>
+      <a href="/tools/">전체 계산기</a>
+    </nav>
+    <p>생활한입은 4대보험·주휴수당·전기요금처럼 매달 확인하는 생활 숫자를 쉽게 계산하도록 돕는 무료 사이트입니다.
+      계산 결과는 참고용이며, 기준 숫자는 각 계산기 페이지에 출처와 확인 날짜를 적어 두었습니다.</p>
+    <p>영상 속 제품 링크는 쿠팡 파트너스 링크입니다. 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    <p class="copy">© 2026 생활한입 (life1bite.com)</p>
+  </div>
+</footer>
+<script>
+(function () {
+  var b = document.querySelector(".menu-btn"), n = document.getElementById("gnb");
+  if (b && n) b.addEventListener("click", function () {
+    var open = n.classList.toggle("open"); b.setAttribute("aria-expanded", open ? "true" : "false");
+  });
 })();
 </script>
 </body>
