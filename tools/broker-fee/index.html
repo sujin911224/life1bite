@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>부동산 중개수수료 계산기 — 매매·전세·월세 복비 상한 | 생활한입</title>
+<meta name="description" content="매매가나 보증금·월세를 넣으면 법정 상한요율로 부동산 중개보수(복비) 최대 금액을 계산해요. 월세 거래금액 환산(×100, ×70)과 부가세까지 보여드려요.">
+<link rel="canonical" href="https://life1bite.com/tools/broker-fee/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="부동산 중개수수료 계산기 — 매매·전세·월세 복비 상한 | 생활한입">
+<meta property="og:description" content="매매가나 보증금·월세를 넣으면 법정 상한요율로 부동산 중개보수(복비) 최대 금액을 계산해요. 월세 거래금액 환산(×100, ×70)과 부가세까지 보여드려요.">
+<meta property="og:url" content="https://life1bite.com/tools/broker-fee/">
+<meta property="og:image" content="https://life1bite.com/profile.jpg">
+<meta property="og:site_name" content="생활한입">
+<link rel="icon" href="/profile.jpg">
+<meta name="naver-site-verification" content="07d381d886720605725afe28e4bd2355602c3932">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" integrity="sha384-GIdEBaqGN9mNkDkMkzMHW8EKUqtpPIe/sLj1X7DIrnc9uPtLROJgmuDlh+3rBw0j" crossorigin="anonymous">
+<link rel="stylesheet" href="/assets/tool.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "부동산 중개수수료 계산기", "url": "https://life1bite.com/tools/broker-fee/", "applicationCategory": "FinanceApplication", "operatingSystem": "All", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "inLanguage": "ko"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://life1bite.com/"}, {"@type": "ListItem", "position": 2, "name": "생활 계산기", "item": "https://life1bite.com/tools/"}, {"@type": "ListItem", "position": 3, "name": "부동산 중개수수료 계산기", "item": "https://life1bite.com/tools/broker-fee/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "계산된 금액을 꼭 내야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 법에 정한 건 '상한'이에요. 그 안에서 중개사무소와 협의해서 정해요(공인중개사법 시행규칙 제20조). 계약 전에 금액을 미리 정해 두면 좋아요."}}, {"@type": "Question", "name": "월세는 거래금액을 어떻게 계산하나요?", "acceptedAnswer": {"@type": "Answer", "text": "보증금 + 월세 × 100 이에요. 이렇게 더한 금액이 5천만 원 미만이면 보증금 + 월세 × 70 으로 다시 계산해요(제20조 제5항)."}}, {"@type": "Question", "name": "부가세도 따로 내나요?", "acceptedAnswer": {"@type": "Answer", "text": "중개사무소가 일반과세자면 중개보수의 10% 부가세를 더 받을 수 있어요. 간이과세자는 다를 수 있으니 사무소에 확인하세요."}}, {"@type": "Question", "name": "오피스텔이나 상가도 같나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 이 계산기는 주택 기준이에요. 전용 85㎡ 이하·부엌과 화장실을 갖춘 오피스텔은 별도 요율(별표 2), 상가·토지 등은 거래금액의 0.9% 이내에서 협의해요."}}, {"@type": "Question", "name": "집주인과 세입자 둘 다 내나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 중개보수는 거래 양쪽이 각각 내요. 계산된 금액은 한쪽이 내는 최대 금액이에요."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+<div class="util">
+  <div class="in">
+    <span>생활에 필요한 내용을 한입에</span>
+    <nav aria-label="생활한입 채널">
+      <a href="https://www.youtube.com/channel/UCzvXV5MLp3lOP0j_37YCWeg" rel="noopener" target="_blank">유튜브</a>
+      <a href="https://www.instagram.com/life1bite/" rel="noopener" target="_blank">인스타그램</a>
+      <a href="https://www.tiktok.com/@life1bite" rel="noopener" target="_blank">틱톡</a>
+    </nav>
+  </div>
+</div>
+<header class="masthead">
+  <div class="in">
+    <a class="logo" href="/" aria-label="생활한입 홈">
+      <img src="/profile.jpg" alt="" width="44" height="44">
+      <span><b>생활한입</b><small>생활 계산기 · 살림 정보</small></span>
+    </a>
+    <p class="free-note">운영자가 필요해서 만든 <b>무료 사이트</b>입니다. 편히 이용하세요.</p>
+    <form class="find" action="/tools/" role="search">
+      <label for="find-q" class="sr">계산기 찾기</label>
+      <input id="find-q" name="q" type="search" placeholder="계산기 찾기 (예: 주휴수당)" autocomplete="off">
+      <button type="submit" aria-label="찾기"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+    </form>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="gnb">메뉴</button>
+  </div>
+</header>
+<nav class="gnb" id="gnb" aria-label="주 메뉴">
+  <div class="in">
+    <ul>
+      <li class="has-sub">
+        <a href="/tools/">전체 계산기</a>
+        <div class="sub">
+          <div><b>급여·근로</b>
+            <a href="/tools/four-insurance/">4대보험 계산기</a>
+            <a href="/tools/weekly-holiday-pay/">주휴수당 계산기</a>
+            <a href="/tools/hourly-monthly/">시급 ↔ 월급 환산</a>
+            <a href="/tools/severance-pay/">퇴직금 계산기</a>
+            <a href="/tools/annual-leave/">연차 계산기</a>
+            <b class="sub-b">생활 정보</b>
+            <a href="/tools/age-zodiac/">만 나이·띠 계산기</a>
+            <a href="/tools/d-day/">디데이 계산기</a>
+            <a href="/tools/discount/">할인율 계산기</a>
+          </div>
+          <div><b>생활요금</b>
+            <a href="/tools/electricity-bill/">전기요금 계산기</a>
+            <a href="/tools/appliance-electricity/">가전 전기요금 계산기</a>
+          </div>
+          <div><b>대출·저축</b>
+            <a href="/tools/loan-interest/">대출 이자 계산기</a>
+            <a href="/tools/deposit-interest/">예금 이자 계산기</a>
+            <a href="/tools/savings-interest/">적금 이자 계산기</a>
+            <b class="sub-b">집·부동산</b>
+            <a href="/tools/broker-fee/">중개수수료 계산기</a>
+            <a href="/tools/pyeong/">평수 계산기</a>
+          </div>
+        </div>
+      </li>
+      <li><a href="/links/">영상 속 살림템</a></li>
+      <li><a href="/about/">생활한입 소개</a></li>
+      <li><a href="/contact/">제안하기</a></li>
+    </ul>
+  </div>
+</nav>
+<div class="page-head"><div class="in"><div class="crumb"><a href="/">홈</a> › <a href="/tools/">생활 계산기</a> › <a href="/tools/#house">집·부동산</a></div><h1>부동산 중개수수료 계산기</h1><p>집을 사거나 전세·월세를 구할 때 중개사무소에 내는 복비의 최대 금액을 계산해 드려요.</p></div></div>
+<main id="main" class="content">
+  <div class="card">
+    <div class="field">
+      <label for="kind">거래 종류</label>
+      <select id="kind"><option value="sale">매매·교환</option><option value="jeonse">전세</option><option value="wolse">월세</option></select>
+    </div>
+    <div class="field">
+      <label for="price" id="price-l">매매가</label>
+      <input id="price" type="text" inputmode="numeric" value="500,000,000">
+      <div class="chips" id="chips"></div>
+    </div>
+    <div class="field" id="m-wrap" hidden>
+      <label for="monthly">월세</label>
+      <input id="monthly" type="text" inputmode="numeric" value="500,000">
+    </div>
+  </div>
+
+  <div class="card result" aria-live="polite">
+    <div class="label">중개보수 상한 (한쪽 부담)</div>
+    <div class="big" id="fee">-</div>
+    <table>
+      <tr><td>거래금액</td><td id="r-amount">-</td></tr>
+      <tr><td>상한요율</td><td id="r-rate">-</td></tr>
+      <tr><td>부가세 10% 포함 시</td><td id="r-vat">-</td></tr>
+    </table>
+    <p class="note msg" id="msg"></p>
+  </div>
+
+  <div class="ad-slot" data-slot="top"></div>
+
+  <h2>주택 중개보수 상한요율 (별표 1)</h2>
+  <table class="tbl" id="rate-tbl">
+    <tr><th>거래금액</th><th>매매·교환</th><th>전세·월세</th></tr>
+    <tr><td>5천만 원 미만</td><td>0.6% (한도 25만)</td><td>0.5% (한도 20만)</td></tr>
+    <tr><td>5천만 ~ 1억 미만</td><td>0.5% (한도 80만)</td><td>0.4% (한도 30만)</td></tr>
+    <tr><td>1억 ~ 2억 미만</td><td>0.5% (한도 80만)</td><td>0.3%</td></tr>
+    <tr><td>2억 ~ 6억 미만</td><td>0.4%</td><td>0.3%</td></tr>
+    <tr><td>6억 ~ 9억 미만</td><td>0.4%</td><td>0.4%</td></tr>
+    <tr><td>9억 ~ 12억 미만</td><td>0.5%</td><td>0.4%</td></tr>
+    <tr><td>12억 ~ 15억 미만</td><td>0.6%</td><td>0.5%</td></tr>
+    <tr><td>15억 이상</td><td>0.7%</td><td>0.6%</td></tr>
+  </table>
+  <p class="note">시·도 조례가 정한 요율 한도 안에서 협의해요. 중개사무소에는 요율표가 걸려 있어야 해요.</p>
+
+<script type="module">
+import { brokerFee, fmt } from "/assets/calc/life.js";
+const $ = (id) => document.getElementById(id);
+const num = (s) => Number(String(s).replace(/[^\d]/g, "")) || 0;
+const CH = { sale: [[300e6, "3억"], [500e6, "5억"], [900e6, "9억"], [1200e6, "12억"]],
+             jeonse: [[100e6, "1억"], [200e6, "2억"], [300e6, "3억"], [500e6, "5억"]],
+             wolse: [[5e6, "500만"], [10e6, "1천만"], [30e6, "3천만"], [50e6, "5천만"]] };
+const won = (n) => n >= 1e8 ? (Math.floor(n / 1e8) + "억" + (n % 1e8 ? " " + fmt(Math.round((n % 1e8) / 1e4)) + "만" : "") + "원") : fmt(n) + "원";
+function chips() {
+  const k = $("kind").value;
+  $("chips").innerHTML = CH[k].map(([v, t]) => '<button type="button" data-v="' + v + '">' + t + "</button>").join("");
+  $("chips").querySelectorAll("button").forEach((b) => b.addEventListener("click", () => { $("price").value = fmt(Number(b.dataset.v)); run(); }));
+}
+function run() {
+  const k = $("kind").value;
+  $("price-l").textContent = k === "sale" ? "매매가" : "보증금";
+  $("m-wrap").hidden = k !== "wolse";
+  const r = brokerFee(k === "sale" ? "sale" : "rent", num($("price").value), k === "wolse" ? num($("monthly").value) : 0);
+  $("fee").textContent = fmt(r.fee) + "원";
+  $("r-amount").textContent = won(r.amount);
+  $("r-rate").textContent = (r.rate * 100).toFixed(1) + "%" + (r.cap ? " (한도 " + fmt(r.cap) + "원)" : "");
+  $("r-vat").textContent = fmt(r.withVat) + "원";
+  const msg = [];
+  if (k === "wolse") msg.push("월세 거래금액 = 보증금 + 월세 × " + (r.amount === num($("price").value) + num($("monthly").value) * 100 ? "100" : "70 (×100 한 금액이 5천만 원 미만이라서)") + ".");
+  if (r.capped) msg.push("요율로 계산하면 한도보다 많아서 한도액 " + fmt(r.cap) + "원이 상한이에요.");
+  $("msg").textContent = msg.join(" ");
+}
+$("kind").addEventListener("change", () => { const k = $("kind").value; $("price").value = fmt(k === "sale" ? 500e6 : k === "jeonse" ? 300e6 : 10e6); chips(); run(); });
+["price", "monthly"].forEach((id) => $(id).addEventListener("input", (e) => { const v = num(e.target.value); e.target.value = v ? fmt(v) : ""; run(); }));
+chips(); run();
+</script>
+  <div class="ad-slot" data-slot="mid"></div>
+  <h2>자주 묻는 질문</h2>
+  <details><summary>계산된 금액을 꼭 내야 하나요?</summary><p>아니요. 법에 정한 건 &#x27;상한&#x27;이에요. 그 안에서 중개사무소와 협의해서 정해요(공인중개사법 시행규칙 제20조). 계약 전에 금액을 미리 정해 두면 좋아요.</p></details>
+  <details><summary>월세는 거래금액을 어떻게 계산하나요?</summary><p>보증금 + 월세 × 100 이에요. 이렇게 더한 금액이 5천만 원 미만이면 보증금 + 월세 × 70 으로 다시 계산해요(제20조 제5항).</p></details>
+  <details><summary>부가세도 따로 내나요?</summary><p>중개사무소가 일반과세자면 중개보수의 10% 부가세를 더 받을 수 있어요. 간이과세자는 다를 수 있으니 사무소에 확인하세요.</p></details>
+  <details><summary>오피스텔이나 상가도 같나요?</summary><p>아니요. 이 계산기는 주택 기준이에요. 전용 85㎡ 이하·부엌과 화장실을 갖춘 오피스텔은 별도 요율(별표 2), 상가·토지 등은 거래금액의 0.9% 이내에서 협의해요.</p></details>
+  <details><summary>집주인과 세입자 둘 다 내나요?</summary><p>네. 중개보수는 거래 양쪽이 각각 내요. 계산된 금액은 한쪽이 내는 최대 금액이에요.</p></details>
+  <h2>기준과 출처</h2>
+  <ul class="sources">
+    <li><a href="https://www.law.go.kr/법령/공인중개사법시행규칙/제20조" rel="noopener" target="_blank">국가법령정보센터 — 공인중개사법 시행규칙 제20조, 별표 1 주택 중개보수 상한요율(시행 2026.8.28), 2026-12-05 확인</a></li>
+  </ul>
+  <p class="note">이 계산기는 참고용입니다. 실제 금액은 회사·기관의 계산 방식, 비과세 항목, 공제 조건에 따라 다를 수 있어요. 기준 숫자는 페이지에 적힌 날짜에 확인한 값입니다.</p>
+  <h2>같이 쓰면 좋은 계산기</h2>
+  <div class="related">
+    <a href="/tools/loan-interest/">대출 이자 계산기</a>
+    <a href="/tools/pyeong/">평수 계산기 (평 ↔ ㎡)</a>
+    <a href="/tools/deposit-interest/">예금 이자 계산기</a>
+  </div>
+  <div class="ad-slot" data-slot="bottom"></div>
+</main>
+<footer class="site-foot">
+  <div class="in">
+    <nav aria-label="사이트 안내">
+      <a href="/about/">생활한입 소개</a>
+      <a href="/contact/">제안하기</a>
+      <a href="/privacy"><b>개인정보처리방침</b></a>
+      <a href="/terms">이용약관</a>
+      <a href="/tools/">전체 계산기</a>
+    </nav>
+    <p>생활한입은 4대보험·주휴수당·전기요금처럼 매달 확인하는 생활 숫자를 쉽게 계산하도록 돕는 무료 사이트입니다.
+      계산 결과는 참고용이며, 기준 숫자는 각 계산기 페이지에 출처와 확인 날짜를 적어 두었습니다.</p>
+    <p>영상 속 제품 링크는 쿠팡 파트너스 링크입니다. 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    <p class="copy">© 2026 생활한입 (life1bite.com)</p>
+  </div>
+</footer>
+<script>
+(function () {
+  var b = document.querySelector(".menu-btn"), n = document.getElementById("gnb");
+  if (b && n) b.addEventListener("click", function () {
+    var open = n.classList.toggle("open"); b.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+})();
+</script>
+</body>
+</html>

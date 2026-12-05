@@ -48,6 +48,15 @@ export const RATES = {
   durunuri: { 2026: { payUnder: 2700000, capBase: 2300000, ratio: 0.8 } },
   // 가입 제외 나이 — 국민연금법 제8조①(18세 이상 60세 미만 당연가입), 고용보험법 제10조②(65세 이후 새로 고용 시 실업급여 제외)
   insuranceAge: { pensionUntil: 60, employmentFrom: 65 },
+  // 주택 중개보수 상한요율 — 공인중개사법 시행규칙 제20조·별표 1 (시행 2026.8.28 판, 2026-12-05 law.go.kr 확인)
+  // [미만 금액, 상한요율, 한도액(없으면 0)]. 거래금액: 월세는 보증금 + 월세×100, 5천만 원 미만이면 ×70 (제20조⑤1).
+  brokerHousing: {
+    sale: [[50e6, 0.006, 250000], [200e6, 0.005, 800000], [900e6, 0.004, 0], [1200e6, 0.005, 0], [1500e6, 0.006, 0], [Infinity, 0.007, 0]],
+    rent: [[50e6, 0.005, 200000], [100e6, 0.004, 300000], [600e6, 0.003, 0], [1200e6, 0.004, 0], [1500e6, 0.005, 0], [Infinity, 0.006, 0]],
+    rentMul: 100, rentMulSmall: 70, smallUnder: 50e6,
+  },
+  // 평 — 법정 계량 단위는 ㎡. 관례상 1평 = 6자×6자, 1자 = 10/33 m → 400/121 ㎡ (약 3.3058㎡)
+  pyeong: 400 / 121,
 };
 
 // 소수 계산 오차(예: 307.3*600 = 184379.99999…)로 1원이 덜 나오지 않게 0.001 단위로 먼저 반올림한 뒤 버린다.
@@ -279,4 +288,52 @@ export function ageInfo(birth, asOf) {
            isBirthday: dayDiff(e, thisBday) === 0, daysToBirthday: dayDiff(e, next),
            nextBirthday: next.toISOString().slice(0, 10), nextAge: next.getUTCFullYear() - by,
            livedDays: dayDiff(b, e) + 1 };
+}
+
+// ── 3차 (2026-12-05) ──
+/** 주택 중개보수 상한(한쪽이 내는 최대). kind: "sale" 매매·교환 | "rent" 전세·월세 */
+export function brokerFee(kind, price, monthly = 0) {
+  const B = RATES.brokerHousing;
+  const p = Math.max(0, Number(price) || 0), m = Math.max(0, Number(monthly) || 0);
+  let amount = p;
+  if (kind === "rent" && m > 0) {
+    amount = p + m * B.rentMul;
+    if (amount < B.smallUnder) amount = p + m * B.rentMulSmall;
+  }
+  const table = kind === "rent" ? B.rent : B.sale;
+  const i = table.findIndex((r) => amount < r[0]);
+  const [, rate, cap] = table[i];
+  const raw = won(amount * rate);
+  const fee = cap ? Math.min(raw, cap) : raw;
+  return { amount, rate, cap, fee, capped: !!cap && raw > cap, vat: won(fee * 0.1), withVat: fee + won(fee * 0.1), tier: i };
+}
+/** 평 ↔ ㎡ */
+export function pyeongToSqm(p) { return Math.round((Number(p) || 0) * RATES.pyeong * 100) / 100; }
+export function sqmToPyeong(m) { return Math.round((Number(m) || 0) / RATES.pyeong * 100) / 100; }
+/** D-day: 기준일→목표일. 남은 날(D-n), 지난 날(D+n), 기념일 방식(시작일=1일째) */
+export function dday(base, target) {
+  const b = parseDate(base), t = parseDate(target);
+  if (!b || !t) return { ok: false, reason: "날짜를 확인해 주세요." };
+  const diff = dayDiff(b, t);
+  return { ok: true, diff, label: diff > 0 ? "D-" + diff : diff < 0 ? "D+" + (-diff) : "D-DAY",
+           countDay: diff <= 0 ? -diff + 1 : 0, weeks: Math.floor(Math.abs(diff) / 7), restDays: Math.abs(diff) % 7 };
+}
+/** 시작일 기준 N일째 되는 날 (시작일 = 1일째) */
+export function nthDay(start, n) {
+  const s = parseDate(start);
+  if (!s) return null;
+  const d = new Date(s); d.setUTCDate(d.getUTCDate() + Number(n) - 1);
+  return d.toISOString().slice(0, 10);
+}
+/** 할인가: 정가, 할인율(%) → 할인액·할인가. 추가 할인율이 있으면 할인가에 다시 적용 */
+export function discount(price, pct, extraPct = 0) {
+  const p = Math.max(0, Number(price) || 0);
+  const a = won(p * (1 - (Number(pct) || 0) / 100));
+  const b = won(a * (1 - (Number(extraPct) || 0) / 100));
+  return { first: a, final: b, saved: p - b, totalPct: p ? Math.round((p - b) / p * 10000) / 100 : 0 };
+}
+/** 정가와 판매가로 할인율 */
+export function discountRate(price, sale) {
+  const p = Number(price) || 0, s = Number(sale) || 0;
+  return p > 0 ? Math.round((p - s) / p * 10000) / 100 : 0;
 }
