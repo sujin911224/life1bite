@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>전기요금 계산기 (주택용 누진제) — 사용량 넣으면 청구액 바로 | 생활한입</title>
+<meta name="description" content="한 달 전기 사용량(kWh)만 넣으면 주택용 누진제 3단계, 여름철 완화 구간, 기후환경요금·연료비조정요금·부가세·전력기금까지 넣은 청구 예상액을 계산해요.">
+<link rel="canonical" href="https://life1bite.com/tools/electricity-bill/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="전기요금 계산기 (주택용 누진제) — 사용량 넣으면 청구액 바로 | 생활한입">
+<meta property="og:description" content="한 달 전기 사용량(kWh)만 넣으면 주택용 누진제 3단계, 여름철 완화 구간, 기후환경요금·연료비조정요금·부가세·전력기금까지 넣은 청구 예상액을 계산해요.">
+<meta property="og:url" content="https://life1bite.com/tools/electricity-bill/">
+<meta property="og:site_name" content="생활한입">
+<link rel="icon" href="/profile.jpg">
+<link rel="stylesheet" href="/assets/tool.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "전기요금 계산기 (주택용 누진제)", "url": "https://life1bite.com/tools/electricity-bill/", "applicationCategory": "FinanceApplication", "operatingSystem": "All", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "inLanguage": "ko"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "누진제 구간은 어떻게 나뉘나요?", "acceptedAnswer": {"@type": "Answer", "text": "7~8월(하계)은 300kWh 이하·450kWh 이하·450kWh 초과, 그 밖의 달은 200kWh 이하·400kWh 이하·400kWh 초과로 나뉘고 구간이 올라갈수록 kWh당 요금이 비싸져요."}}, {"@type": "Question", "name": "겨울에 1,000kWh를 넘으면 어떻게 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "7~8월과 12~2월에 1,000kWh를 넘으면 넘은 부분에 kWh당 736.2원(슈퍼유저 요금)이 적용돼요."}}, {"@type": "Question", "name": "아파트는 요금이 다른가요?", "acceptedAnswer": {"@type": "Answer", "text": "아파트 단지가 고압으로 전기를 받으면 '주택용 고압' 요금이 적용돼 조금 더 싸요. 이 계산기는 일반 주택(저압) 기준이에요."}}, {"@type": "Question", "name": "복지 할인이나 대가족 할인은요?", "acceptedAnswer": {"@type": "Answer", "text": "할인은 넣지 않았어요. 할인 대상이면 실제 요금이 더 낮아요."}}]}</script>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a href="/">생활한입</a><nav><a href="/tools/">계산기</a><a href="/#products">영상 제품</a></nav></div>
+  <h1>전기요금 계산기 (주택용 누진제)</h1>
+  <p class="lead">한 달 사용량만 넣으면 누진 구간과 청구 예상액을 보여드려요. 겨울 전기장판·히터 요금 확인에도 좋아요.</p>
+  <div class="card">
+    <div class="field">
+      <label for="kwh">한 달 사용량 (kWh)</label>
+      <input id="kwh" type="number" inputmode="numeric" min="0" step="1" value="350">
+      <div class="chips">
+        <button type="button" data-v="200">1인 200</button>
+        <button type="button" data-v="300">2인 300</button>
+        <button type="button" data-v="350">4인 평균 350</button>
+        <button type="button" data-v="450">450</button>
+        <button type="button" data-v="600">600</button>
+      </div>
+      <div class="hint">고지서나 한전ON 앱의 '사용량'을 보세요.</div>
+    </div>
+    <div class="field">
+      <label for="month">사용한 달</label>
+      <select id="month"></select>
+    </div>
+    <details>
+      <summary>단가 직접 바꾸기 (분기마다 바뀔 수 있어요)</summary>
+      <div class="row" style="margin-top:10px">
+        <div class="field"><label for="fuel">연료비조정 (원/kWh)</label><input id="fuel" type="number" step="0.1" value="5"></div>
+        <div class="field"><label for="climate">기후환경 (원/kWh)</label><input id="climate" type="number" step="0.1" value="9"></div>
+      </div>
+    </details>
+  </div>
+
+  <div class="card result" aria-live="polite">
+    <div class="label">청구 예상액</div>
+    <div class="big" id="total">-</div>
+    <div class="note" id="tier"></div>
+    <table>
+      <tr><td>기본요금</td><td id="r-basic">-</td></tr>
+      <tr><td>전력량요금</td><td id="r-energy">-</td></tr>
+      <tr><td>기후환경요금</td><td id="r-climate">-</td></tr>
+      <tr><td>연료비조정요금</td><td id="r-fuel">-</td></tr>
+      <tr><td>부가가치세 (10%)</td><td id="r-vat">-</td></tr>
+      <tr><td>전력산업기반기금 (2.7%)</td><td id="r-fund">-</td></tr>
+    </table>
+    <p class="warn" id="msg"></p>
+  </div>
+
+  <div class="ad-slot" data-slot="top"></div>
+
+  <h2>주택용 저압 요금표</h2>
+  <table class="tbl">
+    <tr><th>구간 (기타 계절 / 7~8월)</th><th>기본요금</th><th>kWh당</th></tr>
+    <tr><td>200 이하 / 300 이하</td><td>910원</td><td>120.0원</td></tr>
+    <tr><td>201~400 / 301~450</td><td>1,600원</td><td>214.6원</td></tr>
+    <tr><td>400 초과 / 450 초과</td><td>7,300원</td><td>307.3원</td></tr>
+    <tr><td>1,000 초과 (7~8월, 12~2월)</td><td>-</td><td>736.2원</td></tr>
+  </table>
+  <p class="note">전기요금계 = 기본요금 + 전력량요금 + 기후환경요금 + 연료비조정요금. 여기에 부가세(10%)와 전력산업기반기금(2.7%, 10원 미만 버림)을 더하고 10원 미만을 버려요. 기준 확인일: 2026-12-05.</p>
+
+<script type="module">
+import { electricityBill, fmt } from "/assets/calc/life.js";
+const $ = (id) => document.getElementById(id);
+const sel = $("month"), now = new Date().getMonth() + 1;
+for (let m = 1; m <= 12; m++) sel.add(new Option(m + "월" + (m === 7 || m === 8 ? " (하계)" : ""), m, false, m === now));
+function run() {
+  const r = electricityBill($("kwh").value, sel.value, { fuel: Number($("fuel").value), climate: Number($("climate").value) });
+  $("total").textContent = fmt(r.total) + "원";
+  $("tier").textContent = "누진 " + r.tier + "단계" + (r.summer ? " · 하계 완화 구간 적용" : "");
+  $("r-basic").textContent = fmt(r.basic) + "원";
+  $("r-energy").textContent = fmt(r.energy) + "원";
+  $("r-climate").textContent = fmt(r.climate) + "원";
+  $("r-fuel").textContent = fmt(r.fuel) + "원";
+  $("r-vat").textContent = fmt(r.vat) + "원";
+  $("r-fund").textContent = fmt(r.fund) + "원";
+  $("msg").textContent = r.tier === 3 ? "3단계 구간이에요. 사용량을 조금만 줄여도 요금이 크게 내려가요." : "";
+}
+["kwh", "fuel", "climate"].forEach((id) => $(id).addEventListener("input", run));
+sel.addEventListener("change", run);
+document.querySelectorAll(".chips button").forEach((b) => b.addEventListener("click", () => { $("kwh").value = b.dataset.v; run(); }));
+run();
+</script>
+  <div class="ad-slot" data-slot="mid"></div>
+  <h2>자주 묻는 질문</h2>
+  <details><summary>누진제 구간은 어떻게 나뉘나요?</summary><p>7~8월(하계)은 300kWh 이하·450kWh 이하·450kWh 초과, 그 밖의 달은 200kWh 이하·400kWh 이하·400kWh 초과로 나뉘고 구간이 올라갈수록 kWh당 요금이 비싸져요.</p></details>
+  <details><summary>겨울에 1,000kWh를 넘으면 어떻게 되나요?</summary><p>7~8월과 12~2월에 1,000kWh를 넘으면 넘은 부분에 kWh당 736.2원(슈퍼유저 요금)이 적용돼요.</p></details>
+  <details><summary>아파트는 요금이 다른가요?</summary><p>아파트 단지가 고압으로 전기를 받으면 &#x27;주택용 고압&#x27; 요금이 적용돼 조금 더 싸요. 이 계산기는 일반 주택(저압) 기준이에요.</p></details>
+  <details><summary>복지 할인이나 대가족 할인은요?</summary><p>할인은 넣지 않았어요. 할인 대상이면 실제 요금이 더 낮아요.</p></details>
+  <h2>기준과 출처</h2>
+  <ul class="sources">
+    <li><a href="https://cyber.kepco.co.kr/ckepco/front/jsp/CY/E/E/CYEEHP00101.jsp" rel="noopener" target="_blank">한국전력 사이버지점 — 주택용 전력(저압) 요금표 (2023.11.9 시행)</a></li>
+    <li><a href="https://www.kukinews.com/article/view/kuk202606220018" rel="noopener" target="_blank">연료비조정요금 kWh당 +5원 유지 (2026년 3분기 보도)</a></li>
+    <li><a href="https://v.daum.net/v/20240327150228687" rel="noopener" target="_blank">전력산업기반기금 부담금 2.7%로 인하 (2025.7~)</a></li>
+  </ul>
+  <p class="note">이 계산기는 참고용입니다. 실제 금액은 회사·기관의 계산 방식, 비과세 항목, 공제 조건에 따라 다를 수 있어요. 기준 숫자는 페이지에 적힌 날짜에 확인한 값입니다.</p>
+  <h2>같이 쓰면 좋은 계산기</h2>
+  <div class="related">
+    <a href="/tools/four-insurance/">4대보험 계산기</a>
+    <a href="/tools/hourly-monthly/">시급 ↔ 월급 환산 계산기</a>
+  </div>
+  <div class="ad-slot" data-slot="bottom"></div>
+  <footer>
+    <a href="/">홈</a> · <a href="/tools/">생활 계산기</a> · <a href="/privacy">개인정보처리방침</a> · <a href="/terms">이용약관</a><br>
+    © 생활한입
+  </footer>
+</div>
+</body>
+</html>

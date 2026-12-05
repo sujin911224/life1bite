@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>시급 월급 환산 계산기 — 209시간 기준 월급·시급 바로 | 생활한입</title>
+<meta name="description" content="시급을 월급으로, 월급을 시급으로 바로 바꿔요. 주휴시간을 포함한 월 소정근로시간(주 40시간이면 209시간) 기준. 2026·2027 최저임금 월급도 확인.">
+<link rel="canonical" href="https://life1bite.com/tools/hourly-monthly/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="시급 월급 환산 계산기 — 209시간 기준 월급·시급 바로 | 생활한입">
+<meta property="og:description" content="시급을 월급으로, 월급을 시급으로 바로 바꿔요. 주휴시간을 포함한 월 소정근로시간(주 40시간이면 209시간) 기준. 2026·2027 최저임금 월급도 확인.">
+<meta property="og:url" content="https://life1bite.com/tools/hourly-monthly/">
+<meta property="og:site_name" content="생활한입">
+<link rel="icon" href="/profile.jpg">
+<link rel="stylesheet" href="/assets/tool.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "시급 ↔ 월급 환산 계산기", "url": "https://life1bite.com/tools/hourly-monthly/", "applicationCategory": "FinanceApplication", "operatingSystem": "All", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "inLanguage": "ko"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "왜 월 209시간인가요?", "acceptedAnswer": {"@type": "Answer", "text": "주 40시간 근무에 주휴 8시간을 더한 48시간에, 한 달 평균 주 수(365 ÷ 7 ÷ 12 ≈ 4.345주)를 곱하면 약 208.6시간이고 이를 반올림한 값이 209시간이에요."}}, {"@type": "Question", "name": "2026년 최저임금 월급은 얼마인가요?", "acceptedAnswer": {"@type": "Answer", "text": "시급 10,320원 × 209시간 = 2,156,880원이에요."}}, {"@type": "Question", "name": "2027년 최저임금 월급은 얼마인가요?", "acceptedAnswer": {"@type": "Answer", "text": "시급 10,700원 × 209시간 = 2,236,300원이에요."}}, {"@type": "Question", "name": "주 40시간보다 적게 일하면요?", "acceptedAnswer": {"@type": "Answer", "text": "1주 근무시간을 바꾸면 주휴시간(15시간 이상일 때)까지 계산해 월 시간을 다시 구해요."}}]}</script>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a href="/">생활한입</a><nav><a href="/tools/">계산기</a><a href="/#products">영상 제품</a></nav></div>
+  <h1>시급 ↔ 월급 환산 계산기</h1>
+  <p class="lead">주휴시간까지 포함한 한 달 근로시간으로 시급과 월급을 서로 바꿔 드려요.</p>
+  <div class="card">
+    <div class="field">
+      <label for="mode">무엇을 바꿀까요?</label>
+      <select id="mode"><option value="h2m">시급 → 월급</option><option value="m2h">월급 → 시급</option></select>
+    </div>
+    <div class="field">
+      <label for="amount" id="amount-label">시급 (원)</label>
+      <input id="amount" type="text" inputmode="numeric" value="10,320">
+      <div class="chips">
+        <button type="button" data-v="10320" data-m="h2m">2026 최저시급</button>
+        <button type="button" data-v="10700" data-m="h2m">2027 최저시급</button>
+        <button type="button" data-v="3000000" data-m="m2h">월 300만</button>
+      </div>
+    </div>
+    <div class="field">
+      <label for="hours">1주 근무시간</label>
+      <input id="hours" type="number" inputmode="decimal" min="0" max="68" step="0.5" value="40">
+    </div>
+  </div>
+
+  <div class="card result" aria-live="polite">
+    <div class="label" id="out-label">월급</div>
+    <div class="big" id="out">-</div>
+    <p class="note" id="out-note"></p>
+  </div>
+
+  <div class="ad-slot" data-slot="top"></div>
+
+  <h2>어떻게 계산했나요</h2>
+  <table class="tbl">
+    <tr><th>단계</th><th>계산</th></tr>
+    <tr><td>① 주휴시간</td><td>1주 15시간 이상이면 근무시간 ÷ 40 × 8 (최대 8시간)</td></tr>
+    <tr><td>② 월 환산 시간</td><td>(1주 근무시간 + 주휴시간) × 365 ÷ 7 ÷ 12, 반올림</td></tr>
+    <tr><td>③ 월급</td><td>시급 × 월 환산 시간</td></tr>
+  </table>
+  <p class="note">연장·야간·휴일근로 수당은 포함하지 않아요. 기준 확인일: 2026-12-05.</p>
+
+<script type="module">
+import { hourlyToMonthly, monthlyToHourly, fmt } from "/assets/calc/life.js";
+const $ = (id) => document.getElementById(id);
+const num = (s) => Number(String(s).replace(/[^\d.]/g, "")) || 0;
+function run() {
+  const mode = $("mode").value, a = num($("amount").value), h = num($("hours").value);
+  $("amount-label").textContent = mode === "h2m" ? "시급 (원)" : "월급 (원)";
+  if (mode === "h2m") {
+    const r = hourlyToMonthly(a, h);
+    $("out-label").textContent = "월급"; $("out").textContent = fmt(r.monthly) + "원";
+    $("out-note").textContent = "월 " + r.hours + "시간 기준 (주휴 포함)";
+  } else {
+    const r = monthlyToHourly(a, h);
+    $("out-label").textContent = "시급"; $("out").textContent = fmt(r.hourly) + "원";
+    $("out-note").textContent = "월 " + r.hours + "시간 기준 (주휴 포함)" + (r.hourly && r.hourly < 10320 ? " · 2026년 최저임금보다 낮아요" : "");
+  }
+}
+$("amount").addEventListener("input", (e) => { const v = num(e.target.value); e.target.value = v ? fmt(v) : ""; run(); });
+$("mode").addEventListener("change", run);
+$("hours").addEventListener("input", run);
+document.querySelectorAll(".chips button").forEach((b) => b.addEventListener("click", () => { $("mode").value = b.dataset.m; $("amount").value = fmt(b.dataset.v); run(); }));
+run();
+</script>
+  <div class="ad-slot" data-slot="mid"></div>
+  <h2>자주 묻는 질문</h2>
+  <details><summary>왜 월 209시간인가요?</summary><p>주 40시간 근무에 주휴 8시간을 더한 48시간에, 한 달 평균 주 수(365 ÷ 7 ÷ 12 ≈ 4.345주)를 곱하면 약 208.6시간이고 이를 반올림한 값이 209시간이에요.</p></details>
+  <details><summary>2026년 최저임금 월급은 얼마인가요?</summary><p>시급 10,320원 × 209시간 = 2,156,880원이에요.</p></details>
+  <details><summary>2027년 최저임금 월급은 얼마인가요?</summary><p>시급 10,700원 × 209시간 = 2,236,300원이에요.</p></details>
+  <details><summary>주 40시간보다 적게 일하면요?</summary><p>1주 근무시간을 바꾸면 주휴시간(15시간 이상일 때)까지 계산해 월 시간을 다시 구해요.</p></details>
+  <h2>기준과 출처</h2>
+  <ul class="sources">
+    <li><a href="https://www.minimumwage.go.kr/" rel="noopener" target="_blank">최저임금위원회 — 2026년 10,320원(월 2,156,880원), 2027년 10,700원(월 2,236,300원)</a></li>
+  </ul>
+  <p class="note">이 계산기는 참고용입니다. 실제 금액은 회사·기관의 계산 방식, 비과세 항목, 공제 조건에 따라 다를 수 있어요. 기준 숫자는 페이지에 적힌 날짜에 확인한 값입니다.</p>
+  <h2>같이 쓰면 좋은 계산기</h2>
+  <div class="related">
+    <a href="/tools/weekly-holiday-pay/">주휴수당 계산기</a>
+    <a href="/tools/four-insurance/">4대보험 계산기</a>
+    <a href="/tools/severance-pay/">퇴직금 계산기</a>
+  </div>
+  <div class="ad-slot" data-slot="bottom"></div>
+  <footer>
+    <a href="/">홈</a> · <a href="/tools/">생활 계산기</a> · <a href="/privacy">개인정보처리방침</a> · <a href="/terms">이용약관</a><br>
+    © 생활한입
+  </footer>
+</div>
+</body>
+</html>

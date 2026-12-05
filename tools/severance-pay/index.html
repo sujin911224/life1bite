@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>퇴직금 계산기 — 입사일·퇴사일·3개월 월급으로 바로 | 생활한입</title>
+<meta name="description" content="입사일, 퇴직일, 최근 3개월 급여만 넣으면 퇴직금을 계산해요. 상여금·연차수당 반영, 1일 평균임금과 재직일수까지 보여드려요.">
+<link rel="canonical" href="https://life1bite.com/tools/severance-pay/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="퇴직금 계산기 — 입사일·퇴사일·3개월 월급으로 바로 | 생활한입">
+<meta property="og:description" content="입사일, 퇴직일, 최근 3개월 급여만 넣으면 퇴직금을 계산해요. 상여금·연차수당 반영, 1일 평균임금과 재직일수까지 보여드려요.">
+<meta property="og:url" content="https://life1bite.com/tools/severance-pay/">
+<meta property="og:site_name" content="생활한입">
+<link rel="icon" href="/profile.jpg">
+<link rel="stylesheet" href="/assets/tool.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "퇴직금 계산기", "url": "https://life1bite.com/tools/severance-pay/", "applicationCategory": "FinanceApplication", "operatingSystem": "All", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "inLanguage": "ko"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "퇴직금은 누가 받나요?", "acceptedAnswer": {"@type": "Answer", "text": "같은 회사에서 1년 이상 일했고, 4주 평균 1주 소정근로시간이 15시간 이상인 근로자가 받아요."}}, {"@type": "Question", "name": "퇴직일은 언제로 넣나요?", "acceptedAnswer": {"@type": "Answer", "text": "마지막으로 일한 날의 다음 날을 넣어요. 예를 들어 12월 31일까지 일했다면 퇴직일은 1월 1일이에요."}}, {"@type": "Question", "name": "상여금과 연차수당은 왜 3/12만 넣나요?", "acceptedAnswer": {"@type": "Answer", "text": "평균임금은 퇴직 전 3개월 임금으로 계산하기 때문에, 1년 동안 받은 상여금과 연차수당 중 3개월분(3/12)만 더해요."}}, {"@type": "Question", "name": "퇴직금에도 세금이 붙나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 퇴직소득세가 따로 원천징수돼요. 이 계산기는 세전 퇴직금만 보여드려요."}}]}</script>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a href="/">생활한입</a><nav><a href="/tools/">계산기</a><a href="/#products">영상 제품</a></nav></div>
+  <h1>퇴직금 계산기</h1>
+  <p class="lead">1년 이상 일했다면 받는 퇴직금, 평균임금 방식으로 계산해 드려요.</p>
+  <div class="card">
+    <div class="row">
+      <div class="field"><label for="start">입사일</label><input id="start" type="date" value="2023-03-02"></div>
+      <div class="field"><label for="end">퇴직일</label><input id="end" type="date" value="2027-01-01"></div>
+    </div>
+    <p class="hint note">퇴직일 = 마지막 근무일의 다음 날</p>
+    <div class="field">
+      <label for="pay3">퇴직 전 3개월 급여 합계 (세전)</label>
+      <input id="pay3" type="text" inputmode="numeric" value="9,000,000">
+      <div class="chips"><button type="button" id="x3">월급 × 3으로 채우기</button></div>
+    </div>
+    <div class="row">
+      <div class="field"><label for="bonus">1년 상여금</label><input id="bonus" type="text" inputmode="numeric" value="0"></div>
+      <div class="field"><label for="leave">1년 연차수당</label><input id="leave" type="text" inputmode="numeric" value="0"></div>
+    </div>
+  </div>
+
+  <div class="card result" aria-live="polite">
+    <div class="label">예상 퇴직금 (세전)</div>
+    <div class="big" id="amount">-</div>
+    <table>
+      <tr><td>재직일수</td><td id="r-days">-</td></tr>
+      <tr><td>1일 평균임금</td><td id="r-avg">-</td></tr>
+      <tr><td>3개월 일수</td><td id="r-days3">-</td></tr>
+    </table>
+    <p class="warn" id="msg"></p>
+  </div>
+
+  <div class="ad-slot" data-slot="top"></div>
+
+  <h2>어떻게 계산했나요</h2>
+  <table class="tbl">
+    <tr><th>단계</th><th>계산</th></tr>
+    <tr><td>① 3개월 임금</td><td>3개월 급여 + 1년 상여금 × 3/12 + 1년 연차수당 × 3/12</td></tr>
+    <tr><td>② 1일 평균임금</td><td>① ÷ 퇴직 전 3개월 달력 일수</td></tr>
+    <tr><td>③ 퇴직금</td><td>② × 30일 × 재직일수 ÷ 365</td></tr>
+  </table>
+  <p class="note">평균임금이 통상임금보다 낮으면 통상임금으로 계산해야 해요. 퇴직연금(DC형)은 회사 적립금 기준이라 다를 수 있어요.</p>
+
+<script type="module">
+import { severancePay, fmt } from "/assets/calc/life.js";
+const $ = (id) => document.getElementById(id);
+const num = (s) => Number(String(s).replace(/[^\d]/g, "")) || 0;
+function run() {
+  const r = severancePay($("start").value, $("end").value, num($("pay3").value), num($("bonus").value), num($("leave").value));
+  if (!r.ok) { $("amount").textContent = "-"; $("msg").textContent = r.reason; return; }
+  $("amount").textContent = fmt(r.amount) + "원";
+  $("r-days").textContent = fmt(r.days) + "일";
+  $("r-avg").textContent = r.avgDaily.toLocaleString("ko-KR") + "원";
+  $("r-days3").textContent = r.days3 + "일";
+  $("msg").textContent = r.eligible ? "" : "재직 1년 미만이면 퇴직금 대상이 아니에요.";
+}
+["pay3", "bonus", "leave"].forEach((id) => $(id).addEventListener("input", (e) => { const v = num(e.target.value); e.target.value = v ? fmt(v) : "0"; run(); }));
+["start", "end"].forEach((id) => $(id).addEventListener("change", run));
+$("x3").addEventListener("click", () => { const m = prompt("월급(세전)을 입력하세요", "3000000"); if (m) { $("pay3").value = fmt(num(m) * 3); run(); } });
+run();
+</script>
+  <div class="ad-slot" data-slot="mid"></div>
+  <h2>자주 묻는 질문</h2>
+  <details><summary>퇴직금은 누가 받나요?</summary><p>같은 회사에서 1년 이상 일했고, 4주 평균 1주 소정근로시간이 15시간 이상인 근로자가 받아요.</p></details>
+  <details><summary>퇴직일은 언제로 넣나요?</summary><p>마지막으로 일한 날의 다음 날을 넣어요. 예를 들어 12월 31일까지 일했다면 퇴직일은 1월 1일이에요.</p></details>
+  <details><summary>상여금과 연차수당은 왜 3/12만 넣나요?</summary><p>평균임금은 퇴직 전 3개월 임금으로 계산하기 때문에, 1년 동안 받은 상여금과 연차수당 중 3개월분(3/12)만 더해요.</p></details>
+  <details><summary>퇴직금에도 세금이 붙나요?</summary><p>네. 퇴직소득세가 따로 원천징수돼요. 이 계산기는 세전 퇴직금만 보여드려요.</p></details>
+  <h2>기준과 출처</h2>
+  <ul class="sources">
+    <li><a href="https://www.moel.go.kr/" rel="noopener" target="_blank">고용노동부 — 근로자퇴직급여 보장법 제8조, 근로기준법 제2조(평균임금)</a></li>
+  </ul>
+  <p class="note">이 계산기는 참고용입니다. 실제 금액은 회사·기관의 계산 방식, 비과세 항목, 공제 조건에 따라 다를 수 있어요. 기준 숫자는 페이지에 적힌 날짜에 확인한 값입니다.</p>
+  <h2>같이 쓰면 좋은 계산기</h2>
+  <div class="related">
+    <a href="/tools/four-insurance/">4대보험 계산기</a>
+    <a href="/tools/hourly-monthly/">시급 ↔ 월급 환산 계산기</a>
+    <a href="/tools/weekly-holiday-pay/">주휴수당 계산기</a>
+  </div>
+  <div class="ad-slot" data-slot="bottom"></div>
+  <footer>
+    <a href="/">홈</a> · <a href="/tools/">생활 계산기</a> · <a href="/privacy">개인정보처리방침</a> · <a href="/terms">이용약관</a><br>
+    © 생활한입
+  </footer>
+</div>
+</body>
+</html>

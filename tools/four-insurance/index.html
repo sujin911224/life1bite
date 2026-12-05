@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>4대보험 계산기 2026·2027 — 월급 넣으면 공제액 바로 | 생활한입</title>
+<meta name="description" content="월급만 넣으면 국민연금·건강보험·장기요양·고용보험 근로자 부담액과 실수령 전 공제 합계를 바로 계산해요. 2026년 요율과 2027년 바뀌는 요율 모두 반영.">
+<link rel="canonical" href="https://life1bite.com/tools/four-insurance/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="4대보험 계산기 2026·2027 — 월급 넣으면 공제액 바로 | 생활한입">
+<meta property="og:description" content="월급만 넣으면 국민연금·건강보험·장기요양·고용보험 근로자 부담액과 실수령 전 공제 합계를 바로 계산해요. 2026년 요율과 2027년 바뀌는 요율 모두 반영.">
+<meta property="og:url" content="https://life1bite.com/tools/four-insurance/">
+<meta property="og:site_name" content="생활한입">
+<link rel="icon" href="/profile.jpg">
+<link rel="stylesheet" href="/assets/tool.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "4대보험 계산기", "url": "https://life1bite.com/tools/four-insurance/", "applicationCategory": "FinanceApplication", "operatingSystem": "All", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "inLanguage": "ko"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "2027년에는 4대보험료가 얼마나 오르나요?", "acceptedAnswer": {"@type": "Answer", "text": "국민연금은 9.5%에서 10.0%로(근로자 4.75%→5.0%), 장기요양은 소득 대비 0.9448%에서 0.9994%로 오릅니다. 건강보험료율은 7.19%로 동결됐어요. 고용보험은 2027년 요율 변경 발표를 확인하지 못해 2026년 값(0.9%)으로 계산합니다."}}, {"@type": "Question", "name": "식대 같은 비과세 수당도 넣어야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 4대보험은 비과세 금액을 뺀 월 급여를 기준으로 계산해요. 월 20만 원까지의 식대 등은 빼고 입력하세요."}}, {"@type": "Question", "name": "실제 명세서와 몇십 원 차이가 나요.", "acceptedAnswer": {"@type": "Answer", "text": "보험료는 10원 미만을 버리고, 건강보험은 연말에 실제 보수로 다시 정산해요. 회사가 쓰는 보수월액이 입력한 금액과 다르면 차이가 날 수 있어요."}}, {"@type": "Question", "name": "산재보험은 왜 없나요?", "acceptedAnswer": {"@type": "Answer", "text": "산재보험료는 회사가 전액 내기 때문에 월급에서 빠지지 않아요."}}]}</script>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a href="/">생활한입</a><nav><a href="/tools/">계산기</a><a href="/#products">영상 제품</a></nav></div>
+  <h1>4대보험 계산기</h1>
+  <p class="lead">월급(비과세 제외)을 넣으면 내 월급에서 빠지는 4대보험료를 바로 보여드려요.</p>
+  <div class="card">
+    <div class="field">
+      <label for="pay">월 급여 (비과세 제외)</label>
+      <input id="pay" type="text" inputmode="numeric" value="3,000,000">
+      <div class="chips">
+        <button type="button" data-v="2156880">최저임금 월급(2026)</button>
+        <button type="button" data-v="2500000">250만</button>
+        <button type="button" data-v="3000000">300만</button>
+        <button type="button" data-v="4000000">400만</button>
+        <button type="button" data-v="5000000">500만</button>
+      </div>
+    </div>
+    <div class="field">
+      <label for="year">기준 연도</label>
+      <select id="year"><option value="2026">2026년 (지금)</option><option value="2027">2027년 1월부터</option></select>
+    </div>
+  </div>
+
+  <div class="card result" aria-live="polite">
+    <div class="label">한 달 4대보험 (근로자 부담)</div>
+    <div class="big" id="total">-</div>
+    <div class="note" id="net"></div>
+    <table>
+      <tr><td>국민연금</td><td id="r-pension">-</td></tr>
+      <tr><td>건강보험</td><td id="r-health">-</td></tr>
+      <tr><td>장기요양보험</td><td id="r-ltc">-</td></tr>
+      <tr><td>고용보험</td><td id="r-emp">-</td></tr>
+    </table>
+    <p class="note" id="basis"></p>
+  </div>
+
+  <div class="ad-slot" data-slot="top"></div>
+
+  <h2>어떻게 계산했나요</h2>
+  <table class="tbl">
+    <tr><th>항목</th><th>2026년</th><th>2027년</th><th>계산</th></tr>
+    <tr><td>국민연금</td><td>4.75%</td><td>5.0%</td><td>기준소득월액(41만~659만 원) × 요율, 10원 미만 버림</td></tr>
+    <tr><td>건강보험</td><td>3.595%</td><td>3.595%</td><td>월 급여 × 요율</td></tr>
+    <tr><td>장기요양</td><td>건보료 × 13.14%</td><td>건보료 × 13.90%</td><td>소득 대비 0.9448% / 0.9994%</td></tr>
+    <tr><td>고용보험</td><td>0.9%</td><td>0.9%*</td><td>월 급여 × 요율</td></tr>
+  </table>
+  <p class="note">* 2027년 고용보험 요율은 바뀐다는 발표를 확인하지 못해 2026년 값으로 계산해요. 근로자 부담분만 계산합니다. 기준 확인일: 2026-12-05.</p>
+
+<script type="module">
+import { fourInsurance, fmt, RATES } from "/assets/calc/life.js";
+const $ = (id) => document.getElementById(id);
+const num = (s) => Number(String(s).replace(/[^\d]/g, "")) || 0;
+function run() {
+  const pay = num($("pay").value), year = Number($("year").value);
+  const r = fourInsurance(pay, year);
+  $("total").textContent = fmt(r.total) + "원";
+  $("net").textContent = pay ? "보험료만 뺀 금액 " + fmt(r.net) + "원 (소득세 별도)" : "";
+  $("r-pension").textContent = fmt(r.pension) + "원";
+  $("r-health").textContent = fmt(r.health) + "원";
+  $("r-ltc").textContent = fmt(r.ltc) + "원";
+  $("r-emp").textContent = fmt(r.employment) + "원";
+  $("basis").textContent = RATES.insurance[year].note + " · 국민연금 기준소득월액 " + fmt(r.pensionBase) + "원";
+}
+$("pay").addEventListener("input", (e) => { const v = num(e.target.value); e.target.value = v ? fmt(v) : ""; run(); });
+$("year").addEventListener("change", run);
+document.querySelectorAll(".chips button").forEach((b) => b.addEventListener("click", () => { $("pay").value = fmt(b.dataset.v); run(); }));
+run();
+</script>
+  <div class="ad-slot" data-slot="mid"></div>
+  <h2>자주 묻는 질문</h2>
+  <details><summary>2027년에는 4대보험료가 얼마나 오르나요?</summary><p>국민연금은 9.5%에서 10.0%로(근로자 4.75%→5.0%), 장기요양은 소득 대비 0.9448%에서 0.9994%로 오릅니다. 건강보험료율은 7.19%로 동결됐어요. 고용보험은 2027년 요율 변경 발표를 확인하지 못해 2026년 값(0.9%)으로 계산합니다.</p></details>
+  <details><summary>식대 같은 비과세 수당도 넣어야 하나요?</summary><p>아니요. 4대보험은 비과세 금액을 뺀 월 급여를 기준으로 계산해요. 월 20만 원까지의 식대 등은 빼고 입력하세요.</p></details>
+  <details><summary>실제 명세서와 몇십 원 차이가 나요.</summary><p>보험료는 10원 미만을 버리고, 건강보험은 연말에 실제 보수로 다시 정산해요. 회사가 쓰는 보수월액이 입력한 금액과 다르면 차이가 날 수 있어요.</p></details>
+  <details><summary>산재보험은 왜 없나요?</summary><p>산재보험료는 회사가 전액 내기 때문에 월급에서 빠지지 않아요.</p></details>
+  <h2>기준과 출처</h2>
+  <ul class="sources">
+    <li><a href="https://www.nps.or.kr/" rel="noopener" target="_blank">국민연금공단 — 보험료율·기준소득월액 상·하한(2026.7~2027.6: 41만~659만 원)</a></li>
+    <li><a href="https://www.nhis.or.kr/" rel="noopener" target="_blank">국민건강보험공단 — 2026 건강보험료율 7.19%, 장기요양 0.9448%</a></li>
+    <li><a href="https://www.korea.kr/news/policyNewsView.do?newsId=148971715" rel="noopener" target="_blank">정책브리핑 — 2027년 건강보험료율 7.19% 동결 (2026.9.8)</a></li>
+    <li><a href="https://www.korea.kr/news/policyNewsView.do?newsId=148974757" rel="noopener" target="_blank">정책브리핑 — 2026년 장기요양보험료율 0.9448%</a></li>
+    <li><a href="https://www.comwel.or.kr/" rel="noopener" target="_blank">근로복지공단 — 고용보험료율</a></li>
+  </ul>
+  <p class="note">이 계산기는 참고용입니다. 실제 금액은 회사·기관의 계산 방식, 비과세 항목, 공제 조건에 따라 다를 수 있어요. 기준 숫자는 페이지에 적힌 날짜에 확인한 값입니다.</p>
+  <h2>같이 쓰면 좋은 계산기</h2>
+  <div class="related">
+    <a href="/tools/hourly-monthly/">시급 ↔ 월급 환산 계산기</a>
+    <a href="/tools/weekly-holiday-pay/">주휴수당 계산기</a>
+    <a href="/tools/severance-pay/">퇴직금 계산기</a>
+  </div>
+  <div class="ad-slot" data-slot="bottom"></div>
+  <footer>
+    <a href="/">홈</a> · <a href="/tools/">생활 계산기</a> · <a href="/privacy">개인정보처리방침</a> · <a href="/terms">이용약관</a><br>
+    © 생활한입
+  </footer>
+</div>
+</body>
+</html>
