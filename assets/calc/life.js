@@ -37,6 +37,11 @@ export const RATES = {
     vat: 0.10,
     fund: 0.027,                           // 전력산업기반기금 2.7% (2025.7~)
   },
+  // 이자소득 원천징수 — 소득세법 제129조①1호라목 14%, 지방세법 제103조의13① 소득세의 10%(=1.4%),
+  // 끝수: 국고금 관리법 제47조 10원 미만 버림. (2026-12-05 law.go.kr 확인)
+  interestTax: { income: 0.14, localOfIncome: 0.10 },
+  // 연차 유급휴가 — 근로기준법 제60조 ①15일 ②1년 미만 1개월 개근 시 1일 ④3년 이상 매 2년 1일 가산, 한도 25일
+  annualLeave: { base: 15, max: 25, firstYearMax: 11 },
 };
 
 // 소수 계산 오차(예: 307.3*600 = 184379.99999…)로 1원이 덜 나오지 않게 0.001 단위로 먼저 반올림한 뒤 버린다.
@@ -132,4 +137,88 @@ export function electricityBill(kwh, month, opts = {}) {
   return { kwh: k, summer, tier: tier + 1, basic, energy, climate, fuel, subtotal, vat, fund, total };
 }
 
-export const fmt = (n) => Math.round(Number(n) || 0).toLocaleString("ko-KR");
+/** 가전 하나가 늘린 전기요금. watt: 소비전력(W), hours: 하루 사용 시간, days: 한 달 사용 일수,
+ *  baseKwh: 그 가전 없이 우리 집 한 달 사용량, month: 1~12. 누진제라서 "늘어난 청구액" 으로 본다. */
+export function applianceCost(watt, hours, days, baseKwh, month) {
+  const w = Math.max(0, Number(watt) || 0), h = Math.min(24, Math.max(0, Number(hours) || 0));
+  const d = Math.min(31, Math.max(0, Number(days) || 0));
+  const add = Math.round(w * h * d / 1000 * 10) / 10;              // kWh, 0.1 단위
+  const base = Math.max(0, Math.floor(Number(baseKwh) || 0));
+  const before = electricityBill(base, month);
+  const after = electricityBill(base + Math.round(add), month);
+  return { addKwh: add, before: before.total, after: after.total, extra: after.total - before.total,
+           tierBefore: before.tier, tierAfter: after.tier };
+}
+
+/** 이자소득세(원천징수). taxType: 'normal'(15.4%) | 'free'(비과세) */
+export function interestTax(interest, taxType = "normal") {
+  const i = Math.max(0, Math.floor(clean(Number(interest) || 0)));
+  if (taxType === "free") return { income: 0, local: 0, total: 0, net: i };
+  const T = RATES.interestTax;
+  const income = floor10(i * T.income);
+  const local = floor10(income * T.localOfIncome);
+  return { income, local, total: income + local, net: i - income - local };
+}
+
+/** 정기예금. principal: 맡긴 돈, ratePct: 연 이율(%), months: 기간(개월), compound: 월복리 여부 */
+export function depositInterest(principal, ratePct, months, compound = false, taxType = "normal") {
+  const P = Math.max(0, Number(principal) || 0), r = Math.max(0, Number(ratePct) || 0) / 100;
+  const n = Math.max(0, Math.floor(Number(months) || 0));
+  const interest = Math.floor(clean(compound ? P * (Math.pow(1 + r / 12, n) - 1) : P * r * n / 12));
+  const tax = interestTax(interest, taxType);
+  return { principal: P, interest, ...tax, receive: P + tax.net };
+}
+
+/** 정기적금. monthly: 매달 넣는 돈, 매달 같은 날 넣는다고 본다. 단리: 각 회차 돈이 남은 개월만큼 이자 */
+export function savingsInterest(monthly, ratePct, months, compound = false, taxType = "normal") {
+  const M = Math.max(0, Number(monthly) || 0), r = Math.max(0, Number(ratePct) || 0) / 100;
+  const n = Math.max(0, Math.floor(Number(months) || 0));
+  let raw = 0;
+  if (compound) { for (let k = 1; k <= n; k++) raw += M * (Math.pow(1 + r / 12, k) - 1); }
+  else raw = M * (r / 12) * n * (n + 1) / 2;
+  const interest = Math.floor(clean(raw));
+  const tax = interestTax(interest, taxType);
+  const principal = M * n;
+  return { principal, interest, ...tax, receive: principal + tax.net };
+}
+
+/** 대출 상환. method: 'equal'(원리금균등) | 'principal'(원금균등) | 'bullet'(만기일시). 매달 이자 = 남은 원금 × 연이율/12, 원 단위 반올림 */
+export function loanSchedule(amount, ratePct, months, method = "equal") {
+  const P = Math.max(0, Math.round(Number(amount) || 0)), r = Math.max(0, Number(ratePct) || 0) / 100 / 12;
+  const n = Math.max(0, Math.floor(Number(months) || 0));
+  const rows = [];
+  if (!P || !n) return { rows, first: 0, last: 0, totalInterest: 0, totalPay: 0 };
+  let bal = P;
+  const fixed = r ? P * r / (1 - Math.pow(1 + r, -n)) : P / n;
+  for (let k = 1; k <= n; k++) {
+    const interest = Math.round(clean(bal * r));
+    let principal;
+    if (method === "bullet") principal = k === n ? bal : 0;
+    else if (method === "principal") principal = k === n ? bal : Math.round(P / n);
+    else principal = k === n ? bal : Math.round(clean(fixed)) - interest;
+    bal -= principal;
+    rows.push({ k, pay: principal + interest, principal, interest, balance: bal });
+  }
+  const totalInterest = rows.reduce((s, x) => s + x.interest, 0);
+  return { rows, first: rows[0].pay, last: rows[n - 1].pay, totalInterest, totalPay: P + totalInterest };
+}
+
+/** 연차 개수 (5명 이상 사업장, 매달 개근·매년 80% 이상 출근 가정). start: 입사일, asOf: 기준일 'YYYY-MM-DD' */
+export function annualLeave(start, asOf) {
+  const s = parseDate(start), e = parseDate(asOf);
+  if (!s || !e || e < s) return { ok: false, reason: "날짜를 확인해 주세요." };
+  const A = RATES.annualLeave;
+  let months = (e.getUTCFullYear() - s.getUTCFullYear()) * 12 + (e.getUTCMonth() - s.getUTCMonth());
+  if (e.getUTCDate() < s.getUTCDate()) months -= 1;
+  const years = Math.floor(months / 12);
+  const forYears = (y) => y < 1 ? 0 : Math.min(A.max, A.base + Math.floor((y - 1) / 2));
+  let now, kind;
+  if (years < 1) { now = Math.min(months, A.firstYearMax); kind = "monthly"; }
+  else { now = forYears(years); kind = "yearly"; }
+  const next = new Date(s); next.setUTCFullYear(s.getUTCFullYear() + years + 1);
+  const table = [];
+  for (let y = 1; y <= 21; y++) table.push({ year: y, days: forYears(y) });
+  return { ok: true, months, years, now, kind, nextDate: next.toISOString().slice(0, 10), nextDays: forYears(years + 1), table };
+}
+
+export const fmt = (n) =>Math.round(Number(n) || 0).toLocaleString("ko-KR");
