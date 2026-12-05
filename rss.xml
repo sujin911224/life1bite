@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>생활한입 생활 계산기</title>
+<link>https://life1bite.com/</link>
+<description>4대보험·주휴수당·전기요금·이자 등 무료 생활 계산기</description>
+<language>ko</language>
+<atom:link href="https://life1bite.com/rss.xml" rel="self" type="application/rss+xml"/>
+<lastBuildDate>Sat, 05 Dec 2026 09:00:00 +0900</lastBuildDate>
+<item><title>4대보험 계산기</title><link>https://life1bite.com/tools/four-insurance/</link><guid>https://life1bite.com/tools/four-insurance/</guid><description>월급만 넣으면 국민연금·건강보험·장기요양·고용보험 근로자 부담액을 바로 계산해요. 2026·2027년 요율, 두루누리 지원, 60세·65세 이상 조건까지 반영.</description><pubDate>Sat, 05 Dec 2026 09:00:00 +0900</pubDate></item>
+<item><title>주휴수당 계산기</title><link>https://life1bite.com/tools/weekly-holiday-pay/</link><guid>https://life1bite.com/tools/weekly-holiday-pay/</guid><description>시급과 1주 근무시간을 넣으면 주휴수당을 주·월 단위로 계산해요. 2026년 최저임금 10,320원, 2027년 10,700원 기준 바로 넣기.</description><pubDate>Sat, 05 Dec 2026 09:00:00 +0900</pubDate></item>
+<item><title>시급 ↔ 월급 환산 계산기</title><link>https://life1bite.com/tools/hourly-monthly/</link><guid>https://life1bite.com/tools/hourly-monthly/</guid><description>시급을 월급으로, 월급을 시급으로 바로 바꿔요. 주휴시간을 포함한 월 소정근로시간(주 40시간이면 209시간) 기준. 2026·2027 최저임금 월급도 확인.</description><pubDate>Sat, 05 Dec 2026 09:00:00 +0900</pubDate></item>
+<item><title>퇴직금 계산기</title><link>https://life1bite.com/tools/severance-pay/</link><guid>https://life1bite.com/tools/severance-pay/</guid><description>입사일, 퇴직일, 최근 3개월 급여만 넣으면 퇴직금을 계산해요. 상여금·연차수당 반영, 1일 평균임금과 재직일수까지 보여드려요.</description><pubDate>Sat, 05 Dec 2026 09:00:00 +0900</pubDate></item>
+<item><title>전기요금 계산기 (주택용 누진제)</title><link>https://life1bite.com/tools/electricity-bill/</link><guid>https://life1bite.com/tools/electricity-bill/</guid><description>한 달 전기 사용량(kWh)만 넣으면 주택용 누진제 3단계, 여름철 완화 구간, 기후환경요금·연료비조정요금·부가세·전력기금까지 넣은 청구 예상액을 계산해요.</description><pubDate>Sat, 05 Dec 2026 09:00:00 +0900</pubDate></item>
+<item><title>연차 계산기</title><link>https://life1bite.com/tools/annual-leave/</link><guid>https://life1bite.com/tools/annual-leave/</guid><description>입사일과 기준일을 넣으면 근로기준법 제60조 기준 연차 유급휴가 개수를 계산해요. 1년 미만 월차, 15일, 3년 이상 가산, 25일 한도까지 표로 보여드려요.</description><pubDate>Sat, 05 Dec 2026 09:00:00 +0900</pubDate></item>
+<item><title>가전 전기요금 계산기</title><link>https://life1bite.com/tools/appliance-electricity/</link><guid>https://life1bite.com/tools/appliance-electricity/</guid><description>가전의 소비전력(W)과 하루 사용 시간을 넣으면 한 달 사용량과 늘어나는 전기요금을 계산해요. 누진제라서 우리 집 사용량까지 반영해요.</description><pubDate>Sat, 05 Dec 2026 09:00:00 +0900</pubDate></item>
+<item><title>대출 이자 계산기</title><link>https://life1bite.com/tools/loan-interest/</link><guid>https://life1bite.com/tools/loan-interest/</guid><description>대출 금액, 연 이율, 기간을 넣으면 상환 방식별 월 납입금과 총이자를 계산해요. 원리금균등, 원금균등, 만기일시 상환을 한 번에 비교하고 회차별 표도 볼 수 있어요.</description><pubDate>Sat, 05 Dec 2026 09:00:00 +0900</pubDate></item>
+<item><title>예금 이자 계산기</title><link>https://life1bite.com/tools/deposit-interest/</link><guid>https://life1bite.com/tools/deposit-interest/</guid><description>맡길 돈, 연 이율, 기간을 넣으면 정기예금 이자와 이자소득세(15.4%)를 뺀 세후 수령액을 계산해요. 단리·월복리, 일반과세·비과세를 비교할 수 있어요.</description><pubDate>Sat, 05 Dec 2026 09:00:00 +0900</pubDate></item>
+<item><title>적금 이자 계산기</title><link>https://life1bite.com/tools/savings-interest/</link><guid>https://life1bite.com/tools/savings-interest/</guid><description>매달 넣을 돈, 연 이율, 기간을 넣으면 정기적금 만기 이자와 15.4% 세금을 뺀 수령액을 계산해요. 적금 이자가 생각보다 적은 이유도 알려드려요.</description><pubDate>Sat, 05 Dec 2026 09:00:00 +0900</pubDate></item>
+<item><title>만 나이·띠 계산기</title><link>https://life1bite.com/tools/age-zodiac/</link><guid>https://life1bite.com/tools/age-zodiac/</guid><description>생년월일만 넣으면 오늘 기준 만 나이, 연 나이, 예전 세는 나이와 띠(간지), 다음 생일까지 남은 날을 알려드려요. 2023년부터 법적 나이는 만 나이예요.</description><pubDate>Sat, 05 Dec 2026 09:00:00 +0900</pubDate></item>
+<item><title>디데이 계산기</title><link>https://life1bite.com/tools/d-day/</link><guid>https://life1bite.com/tools/d-day/</guid><description>목표 날짜까지 며칠 남았는지(D-day), 시작일부터 며칠째인지, 100일·200일·1000일 되는 날짜를 바로 계산해요. 수능·시험·연애·아기 100일에 써 보세요.</description><pubDate>Sat, 05 Dec 2026 09:00:00 +0900</pubDate></item>
+<item><title>할인율 계산기</title><link>https://life1bite.com/tools/discount/</link><guid>https://life1bite.com/tools/discount/</guid><description>정가와 할인율을 넣으면 할인가와 아끼는 돈을, 정가와 판매가를 넣으면 몇 % 할인인지 계산해요. 쿠폰 추가 할인(중복 할인)도 계산돼요.</description><pubDate>Sat, 05 Dec 2026 09:00:00 +0900</pubDate></item>
+<item><title>부동산 중개수수료 계산기</title><link>https://life1bite.com/tools/broker-fee/</link><guid>https://life1bite.com/tools/broker-fee/</guid><description>매매가나 보증금·월세를 넣으면 법정 상한요율로 부동산 중개보수(복비) 최대 금액을 계산해요. 월세 거래금액 환산(×100, ×70)과 부가세까지 보여드려요.</description><pubDate>Sat, 05 Dec 2026 09:00:00 +0900</pubDate></item>
+<item><title>평수 계산기 (평 ↔ ㎡)</title><link>https://life1bite.com/tools/pyeong/</link><guid>https://life1bite.com/tools/pyeong/</guid><description>평을 제곱미터(㎡)로, ㎡를 평으로 바로 바꿔요. 아파트 59㎡·84㎡가 몇 평인지, 공급면적과 전용면적 차이도 알려드려요.</description><pubDate>Sat, 05 Dec 2026 09:00:00 +0900</pubDate></item>
+</channel>
+</rss>
