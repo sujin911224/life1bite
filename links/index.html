@@ -97,8 +97,10 @@
     </ul>
   </div>
 </nav>
-<div class="page-head"><div class="in"><div class="crumb"><a href="/">홈</a> › 영상 속 살림템</div><h1>영상 속 살림템</h1><p>영상에 나온 번호나 제품 이름으로 찾아보세요. 최신 영상 순서예요.</p></div></div>
+<div class="page-head"><div class="in"><div class="crumb"><a href="/">홈</a> › 영상 속 살림템</div><h1>영상 속 살림템</h1><p>방금 본 영상 상품은 맨 위에 있어요. 사진을 누르면 쿠팡으로 가요.</p></div></div>
 <main id="main" class="content wide">
+  <section class="latest" id="latest" aria-labelledby="latest-title" hidden></section>
+  <h2 class="list-h" id="list-title">지난 영상 상품</h2>
   <div class="finder-bar">
     <label for="q">번호나 제품 이름</label>
     <input id="q" type="search" inputmode="search" placeholder="예: 24 또는 음식물" autocomplete="off">
@@ -110,6 +112,18 @@
 </main>
 <style>
 .content.wide { max-width: 1120px; }
+.latest { margin: 0 0 32px; }
+.latest a { display: grid; grid-template-columns: 280px 1fr; gap: 24px; align-items: center; padding: 16px; text-decoration: none; color: var(--ink); background: #fff; border: 2px solid var(--yellow); border-radius: 12px; }
+.latest a:hover b, .latest a:hover h2 { text-decoration: underline; }
+.latest .ph { position: relative; display: block; aspect-ratio: 1; border-radius: 8px; overflow: hidden; background: var(--bg); }
+.latest img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.latest .tx { display: block; }
+.latest .tag { display: inline-block; margin: 0 0 8px; padding: 4px 10px; border-radius: 4px; background: var(--navy); color: #fff; font-size: 13px; font-weight: 700; }
+.latest h2 { margin: 0 0 4px; border: 0; padding: 0; font-size: 24px; line-height: 1.4; letter-spacing: -0.01em; }
+.latest small { display: block; color: var(--muted); font-size: 14px; margin-bottom: 16px; }
+.latest .go { display: block; max-width: 320px; text-align: center; background: var(--yellow); color: #1a2433; font-weight: 700; font-size: 17px; padding: 14px 0; border-radius: 8px; }
+.list-h { margin: 0 0 12px; font-size: 20px; }
+.searching .latest, .searching .list-h { display: none; }
 .finder-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 0 0 18px; }
 .finder-bar label { font-weight: 700; }
 .finder-bar input { flex: 1 1 220px; max-width: 360px; font-size: 17px; padding: 10px 12px; }
@@ -127,13 +141,25 @@
 .pgrid .go { margin-top: auto; display: block; text-align: center; background: var(--navy); color: #fff; font-weight: 700; font-size: 14px; padding: 9px 0; border-radius: 6px; }
 .pgrid li.hit a { border: 2px solid var(--yellow); }
 @media (max-width: 900px) { .pgrid { grid-template-columns: repeat(3, 1fr); } }
-@media (max-width: 640px) { .pgrid { grid-template-columns: 1fr 1fr; gap: 12px; } .pgrid .tx { padding: 10px 10px 12px; } .pgrid b { font-size: 14.5px; } }
+@media (max-width: 640px) { .latest { margin-bottom: 24px; } .latest a { grid-template-columns: 42% 1fr; gap: 12px; padding: 10px; } .latest h2 { font-size: 17px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; } .latest small { margin-bottom: 10px; font-size: 13px; } .latest .go { font-size: 15px; padding: 12px 0; } .latest .tag { font-size: 12px; margin-bottom: 6px; } .pgrid { grid-template-columns: 1fr 1fr; gap: 12px; } .pgrid .tx { padding: 10px 10px 12px; } .pgrid b { font-size: 14.5px; } }
 </style>
 <script>
 (function () {
   var list = document.getElementById("list"), q = document.getElementById("q");
   var count = document.getElementById("count"), empty = document.getElementById("empty"), items = [];
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  var latest = null, box = document.getElementById("latest");
+  function href(p) { return p.go || p.link; }
+  function showLatest() {
+    if (!latest) return;
+    var p = latest;
+    box.innerHTML = '<a href="' + esc(href(p)) + '" rel="nofollow sponsored">' +
+      '<span class="ph">' + (p.image ? '<img src="/' + esc(p.image) + '" alt="' + esc(p.name) + '">' : '') + '</span>' +
+      '<span class="tx"><span class="tag">방금 영상 상품 · ' + p.number + '번</span>' +
+      '<h2 id="latest-title">' + esc(p.name) + '</h2>' + (p.option ? '<small>' + esc(p.option) + '</small>' : '<small></small>') +
+      '<span class="go">보러가기</span></span></a>';
+    box.hidden = false;
+  }
   function render() {
     var term = q.value.trim().toLowerCase().replace(/번$/, "");
     var num = /^\d+$/.test(term);
@@ -142,20 +168,26 @@
       if (num) return String(p.number) === term;
       return (p.name + " " + (p.option || "") + " " + (p.keywords || "")).toLowerCase().indexOf(term) !== -1;
     });
+    var hasLatest = !term && latest;
+    document.getElementById("main").classList.toggle("searching", !!term);
+    if (hasLatest) shown = shown.filter(function (p) { return p !== latest; });
     list.innerHTML = shown.map(function (p) {
-      return '<li' + (num ? ' class="hit"' : '') + '><a href="' + esc(p.link) + '" target="_blank" rel="noopener sponsored">' +
+      return '<li' + (num ? ' class="hit"' : '') + '><a href="' + esc(href(p)) + '" rel="nofollow sponsored">' +
         '<span class="ph">' + (p.image ? '<img src="/' + esc(p.image) + '" alt="' + esc(p.name) + '" loading="lazy">' : '') + '<em>' + p.number + '번</em></span>' +
         '<span class="tx"><b>' + esc(p.name) + '</b>' + (p.option ? '<small>' + esc(p.option) + '</small>' : '<small></small>') +
         '<span class="go">보러가기</span></span></a></li>';
     }).join("");
     count.textContent = term ? shown.length + "개 찾음" : "전체 " + items.length + "개";
-    empty.hidden = shown.length > 0;
+    empty.hidden = shown.length > 0 || !!hasLatest;
   }
   q.addEventListener("input", render);
   var m = location.search.match(/[?&]n=(\d+)/) || location.hash.match(/^#(\d+)$/);
   if (m) q.value = m[1];
   fetch("/products.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (d) {
-    items = (d.products || []).sort(function (a, b) { return b.number - a.number; }); render();
+    var rk = function (p) { return typeof p.rank === "number" ? p.rank : Infinity; };
+    items = (d.products || []).sort(function (a, b) { return (rk(a) - rk(b)) || (b.number - a.number); });
+    latest = items.length && items[0].rank === 0 ? items[0] : null;
+    showLatest(); render();
   }).catch(function () { count.textContent = "목록을 불러오지 못했어요. 잠시 후 다시 열어 주세요."; });
 })();
 </script>
