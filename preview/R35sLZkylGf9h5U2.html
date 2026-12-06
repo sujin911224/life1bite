@@ -377,7 +377,7 @@ fetch("/products.json", { cache: "no-store" }).then((r) => r.json()).then((d) =>
   $("picks").innerHTML = items.map((p) =>
     '<li><a href="' + esc(p.link) + '" target="_blank" rel="noopener sponsored">' +
     '<span class="ph">' + (p.image ? '<img src="/' + esc(p.image) + '" alt="" loading="lazy">' : "") + '<em>' + p.number + '번</em></span>' +
-    '<b>' + esc(p.name) + '</b><span class="go">쿠팡에서 보기</span></a></li>').join("");
+    '<b>' + esc(p.name) + '</b><span class="go">보러가기</span></a></li>').join("");
 }).catch(() => { $("picks").innerHTML = '<li class="empty">제품 목록을 불러오지 못했어요. <a href="/links/">전체 보기</a>에서 다시 시도해 주세요.</li>'; });
 </script>
 <footer class="site-foot">
