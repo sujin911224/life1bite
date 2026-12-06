@@ -146,7 +146,7 @@
       return '<li' + (num ? ' class="hit"' : '') + '><a href="' + esc(p.link) + '" target="_blank" rel="noopener sponsored">' +
         '<span class="ph">' + (p.image ? '<img src="/' + esc(p.image) + '" alt="' + esc(p.name) + '" loading="lazy">' : '') + '<em>' + p.number + '번</em></span>' +
         '<span class="tx"><b>' + esc(p.name) + '</b>' + (p.option ? '<small>' + esc(p.option) + '</small>' : '<small></small>') +
-        '<span class="go">쿠팡에서 보기</span></span></a></li>';
+        '<span class="go">보러가기</span></span></a></li>';
     }).join("");
     count.textContent = term ? shown.length + "개 찾음" : "전체 " + items.length + "개";
     empty.hidden = shown.length > 0;
