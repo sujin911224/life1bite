@@ -333,15 +333,12 @@ function select(i) {
 }
 select(0);
 
-// 안내 슬라이드 (움직임 줄이기 설정이면 자동 넘김 안 함)
+// 안내 슬라이드 (자동 넘김 없음 — 버튼으로만 넘김)
 const slides = [...document.querySelectorAll(".slide")], pos = document.querySelector(".slide-ctl .pos");
-let cur = 0, timer;
+let cur = 0;
 function show(i) { cur = (i + slides.length) % slides.length; slides.forEach((s, j) => s.classList.toggle("on", j === cur)); pos.textContent = (cur + 1) + " / " + slides.length; }
-document.querySelector(".slide-ctl .prev").addEventListener("click", () => { show(cur - 1); stop(); });
-document.querySelector(".slide-ctl .next").addEventListener("click", () => { show(cur + 1); stop(); });
-function stop() { clearInterval(timer); }
-if (!matchMedia("(prefers-reduced-motion: reduce)").matches) timer = setInterval(() => show(cur + 1), 7000);
-document.querySelector(".hero").addEventListener("focusin", stop);
+document.querySelector(".slide-ctl .prev").addEventListener("click", () => show(cur - 1));
+document.querySelector(".slide-ctl .next").addEventListener("click", () => show(cur + 1));
 
 // 영상 속 살림템 최신 4개
 fetch("/products.json", { cache: "no-store" }).then((r) => r.json()).then((d) => {
