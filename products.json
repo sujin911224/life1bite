@@ -1,17 +1,6 @@
 {
   "products": [
     {
-      "number": 50,
-      "name": "무아스 갸우뚱덕 LED 충전식 실리콘 무드등, 화이트",
-      "option": "화이트",
-      "keywords": "무드등 오리무드등 귀여운소품 침실조명 살림템 Shorts",
-      "link": "https://link.coupang.com/a/jFjCEhT4we",
-      "image": "img/50.jpg",
-      "id": "20261225-muas-duck-lamp",
-      "go": "/go/50/",
-      "rank": 0
-    },
-    {
       "number": 44,
       "name": "바른살림 1+1+1 마블도마 흠집없는 커팅보드",
       "option": "S + M + L × 블랙마블 × 1세트",
@@ -20,6 +9,17 @@
       "image": "img/44.jpg",
       "id": "20261220-bareunsallim-marble-board",
       "go": "/go/44/",
+      "rank": 0
+    },
+    {
+      "number": 50,
+      "name": "무아스 갸우뚱덕 LED 충전식 실리콘 무드등, 화이트",
+      "option": "화이트",
+      "keywords": "무드등 오리무드등 귀여운소품 침실조명 살림템 Shorts",
+      "link": "https://link.coupang.com/a/jFjCEhT4we",
+      "image": "img/50.jpg",
+      "id": "20261225-muas-duck-lamp",
+      "go": "/go/50/",
       "rank": 1
     },
     {
