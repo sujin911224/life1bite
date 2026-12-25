@@ -115,7 +115,7 @@
 <style>
 .content.wide { max-width: 1120px; }
 .latest { margin: 0 0 24px; }
-.latest a { display: grid; grid-template-columns: 140px 1fr; gap: 16px; align-items: center; padding: 12px; max-width: 640px; text-decoration: none; color: var(--ink); background: #fff; border: 2px solid var(--yellow); border-radius: 12px; }
+.latest a { display: grid; grid-template-columns: 140px 1fr; gap: 16px; align-items: center; padding: 12px; max-width: calc(50% - 9px); box-sizing: border-box; text-decoration: none; color: var(--ink); background: #fff; border: 2px solid var(--yellow); border-radius: 12px; }
 .latest a:hover b, .latest a:hover h2 { text-decoration: underline; }
 .latest .ph { position: relative; display: block; aspect-ratio: 1; border-radius: 8px; overflow: hidden; background: var(--bg); }
 .latest img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -142,8 +142,9 @@
 .pgrid small { display: block; color: var(--muted); font-size: 13px; margin: 4px 0 10px; }
 .pgrid .go { margin-top: auto; display: block; text-align: center; background: var(--navy); color: #fff; font-weight: 700; font-size: 14px; padding: 9px 0; border-radius: 6px; }
 .pgrid li.hit a { border: 2px solid var(--yellow); }
-@media (max-width: 900px) { .pgrid { grid-template-columns: repeat(3, 1fr); } }
-@media (max-width: 640px) { .latest { margin-bottom: 20px; } .latest a { grid-template-columns: 96px 1fr; gap: 12px; padding: 10px; } .latest h2 { font-size: 15px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; } .latest small { margin-bottom: 8px; font-size: 12px; } .latest .go { font-size: 14px; padding: 6px 16px; } .latest .tag { font-size: 11px; margin-bottom: 4px; } .pgrid { grid-template-columns: 1fr 1fr; gap: 12px; } .pgrid .tx { padding: 10px 10px 12px; } .pgrid b { font-size: 14.5px; } }
+/* 2026-12-25 스위스 그리드: 최신 영상 칸 오른쪽 끝을 아래 상품 칸 끝선(4칸 중 2칸)에 맞춤 */
+@media (max-width: 900px) { .pgrid { grid-template-columns: repeat(3, 1fr); } .latest a { max-width: calc((100% - 36px) / 3 * 2 + 18px); } }
+@media (max-width: 640px) { .latest { margin-bottom: 20px; } .latest a { max-width: none; grid-template-columns: 96px 1fr; gap: 12px; padding: 10px; } .latest h2 { font-size: 15px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; } .latest small { margin-bottom: 8px; font-size: 12px; } .latest .go { font-size: 14px; padding: 6px 16px; } .latest .tag { font-size: 11px; margin-bottom: 4px; } .pgrid { grid-template-columns: 1fr 1fr; gap: 12px; } .pgrid .tx { padding: 10px 10px 12px; } .pgrid b { font-size: 14.5px; } }
 </style>
 <script>
 (function () {
